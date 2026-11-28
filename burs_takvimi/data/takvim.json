@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "entries": [
     {
       "id": "kyk-burs-kredi",
@@ -14,9 +14,9 @@
       "bitis": "2026-10-16",
       "tekrar": "yillik",
       "kaynak_url": "https://kygm.gsb.gov.tr/",
-      "kontrol_tarihi": "2026-11-24",
+      "kontrol_tarihi": "2026-11-29",
       "dogrulandi": false,
-      "notlar": "2026-2027 başvuruları kapandı; sonuçların 6 Kasım 2026'da açıklandığı bildiriliyor. Araştırma bulgusu (2026-11-24); resmi duyurudan henüz doğrulanmadı.",
+      "notlar": "2026-2027 başvuruları kapandı; sonuçların 6 Kasım 2026'da açıklandığı bildiriliyor. KYGM sitesinde 2026-11-29 itibarıyla bu başvuruya ait resmi duyuru bulunamadı; tarihleri e-Devlet'ten kontrol et.",
       "belgeler": []
     },
     {
@@ -27,13 +27,13 @@
       "ogrenim": [
         "hepsi"
       ],
-      "baslangic": null,
-      "bitis": null,
+      "baslangic": "2026-08-25",
+      "bitis": "2026-08-29",
       "tekrar": "yillik",
-      "kaynak_url": "https://kygm.gsb.gov.tr/",
-      "kontrol_tarihi": "2026-11-24",
-      "dogrulandi": false,
-      "notlar": "Ana yurt başvuruları genelde Ağustos'un son haftasında; yedek yerleştirmeler dönem içinde sürebilir. Araştırma bulgusu (2026-11-24); resmi duyurudan henüz doğrulanmadı.",
+      "kaynak_url": "https://kygm.gsb.gov.tr/Duyuru/302551/2026-2027-egitim-ogretim-yili-yurt-basvurularina-iliskin-duyuru.aspx",
+      "kontrol_tarihi": "2026-11-29",
+      "dogrulandi": true,
+      "notlar": "2026-2027 ana yurt başvuruları 25 Ağustos 2026 10:00 – 29 Ağustos 2026 23:59 arasında e-Devlet'ten alındı. Ek kontenjan yerleşenler için 7-9 Ekim, ÖZYES yerleşenler için 15-17 Ekim 2026 başvuruları yapıldı; yedek yerleştirmeler dönem içinde sürüyor (son sonuçlar 26 Kasım 2026, turkiye.gov.tr). KYGM duyurularından doğrulandı (2026-11-29).",
       "belgeler": []
     },
     {
