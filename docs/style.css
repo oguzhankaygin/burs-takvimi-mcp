@@ -91,10 +91,22 @@ fieldset { min-width: 0; margin: 0; border: 1px solid var(--cizgi); border-radiu
   padding: .75rem;
   overflow-wrap: anywhere;
 }
+.kurum-etiketi { display: none; }
+.kurum-sutunu { width: 13rem; }
 .duyuru-tablo label + label { margin-top: .45rem; }
 .duyuru-tablo blockquote { margin: .6rem 0; white-space: pre-wrap; }
 @media (max-width: 38rem) {
   .duyuru-tablo thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-  .duyuru-tablo td { display: block; }
-  .duyuru-tablo td + td { border-top: 0; margin-bottom: .75rem; }
+  .duyuru-tablo td, .kurum-etiketi { display: block; }
+  .duyuru-tablo td + td { border-top: 0; }
+  .duyuru-tablo td:last-child { margin-bottom: .75rem; }
+}
+@media print {
+  body:has(#duyuru-panel:not([hidden])) { background: white; color: black; }
+  body:has(#duyuru-panel:not([hidden])) > :not(main),
+  main:has(#duyuru-panel:not([hidden])) > :not(#duyuru-panel),
+  #duyuru-panel > :not(#haftalik),
+  #haftalik > :not(h2, #haftalik-liste) { display: none; }
+  #haftalik h3 { break-after: avoid; }
+  #haftalik li { break-inside: avoid; }
 }

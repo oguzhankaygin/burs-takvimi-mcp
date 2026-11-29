@@ -100,7 +100,7 @@
       <div id="duyuru-onizleme" hidden>
         <table class="duyuru-tablo">
           <caption>Olay önizlemesi</caption>
-          <thead><tr><th scope="col">Olay ve düzenleme alanları</th><th scope="col">Kaynak cümle ve uyarılar</th></tr></thead>
+          <thead><tr><th scope="col">Olay ve düzenleme alanları</th><th scope="col" class="kurum-sutunu">Kurum</th><th scope="col">Kaynak cümle ve uyarılar</th></tr></thead>
           <tbody id="duyuru-olaylar"></tbody>
         </table>
         <div class="islemler">
@@ -110,6 +110,25 @@
         <p id="duyuru-islem-durum" role="status"></p>
       </div>
       <div id="duyuru-listeler" hidden></div>
+      <section id="haftalik" class="duyuru-blok" aria-labelledby="haftalik-baslik">
+        <h2 id="haftalik-baslik">Haftalık hatırlatma listesi</h2>
+        <div class="islemler">
+          <label>Gösterilecek hafta
+            <select id="haftalik-sure">
+              <option value="4">4 hafta</option>
+              <option value="8" selected>8 hafta</option>
+              <option value="16">16 hafta</option>
+            </select>
+          </label>
+          <button type="button" id="haftalik-kopyala">Markdown olarak kopyala</button>
+          <button type="button" id="haftalik-yazdir">Yazdır</button>
+        </div>
+        <p id="haftalik-durum" role="status"></p>
+        <label id="haftalik-elle-kopya" hidden>Haftalık listeyi elle kopyala
+          <textarea id="haftalik-markdown" rows="5" readonly></textarea>
+        </label>
+        <div id="haftalik-liste"></div>
+      </section>
       <div class="duyuru-blok">
         <label class="onay-kutusu"><input type="checkbox" id="duyuru-onay"> Kişisel listemi bu tarayıcıda sakla</label>
         <p>Onay verirsen kişisel listen bu tarayıcıda saklanır. Onay olmadan eklenen kayıtlar sayfa kapanana kadar görünür.</p>

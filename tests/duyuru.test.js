@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { duyuruAyikla, tarihGecerli, duyuruIstemi, claudeYaniti, duyuruIcs } from "../docs/lib/duyuru.js";
+import { duyuruAyikla, kurumBul, tarihGecerli, duyuruIstemi, claudeYaniti, duyuruIcs } from "../docs/lib/duyuru.js";
 
 const bugun = "2026-11-27";
 const ayikla = (metin, referans = bugun) => duyuruAyikla(metin, referans, bugun);
@@ -87,7 +87,7 @@ test("Claude yanıtı çitleri ve dizgi içindeki parantezleri işler, hatalı �
     { ...olay, saat: "24:00" }, { ...olay, baslik: "x".repeat(201) }],
   ["Takvimi aç", false], ["Resmi duyuru"]);
   const sonuc = claudeYaniti("Önsöz {örnek\n```json\n" + cevap + "\n``` devam", metin, bugun);
-  assert.deepEqual(sonuc.olaylar, [{ ...gecerli, alinti: metin.replace("\r", ""), claude: true }]);
+  assert.deepEqual(sonuc.olaylar, [{ ...gecerli, kurum: null, alinti: metin.replace("\r", ""), claude: true }]);
   assert.equal(sonuc.atilan, 6);
   assert.deepEqual(sonuc.yapilacaklar, ["Takvimi aç"]);
   assert.deepEqual(sonuc.dogrulanacaklar, ["Resmi duyuru"]);
@@ -104,4 +104,40 @@ test("ICS iki alarmı, kararlı UID'yi, Türkiye saatini ve 75 oktet katlamayı 
   assert.match(cikti, /DTEND;VALUE=DATE:20261216/);
   assert.equal(cikti.match(/UID:.+/)[0], duyuruIcs([kayit], "2026-11-28").match(/UID:.+/)[0]);
   assert.ok(cikti.split("\r\n").every(satir => Buffer.byteLength(satir) <= 75));
+});
+
+test("kurum tanıma Türkçe harfleri, kesme işaretlerini ve sözcük sınırlarını işler", () => {
+  for (const [metin, kurum] of [
+    ["ÖSYM'nin", "ÖSYM"], ["(ösym)", "ÖSYM"], ["AUZEF’in", "AUZEF"],
+    ["İstanbul Üniversitesi AÇIK VE UZAKTAN EĞİTİM FAKÜLTESİ", "AUZEF"],
+    ["ANADOLU ÜNİVERSİTESİ AÇIKÖĞRETİM FAKÜLTESİ", "AÖF"],
+    ["AÇIKÖĞRETİM FAKÜLTESİ (Anadolu)", "AÖF"], ["AÖF'te", "AÖF"],
+    ["ATA AÖF", "ATA AÖF"], ["ATA-AÖF", "ATA AÖF"],
+    ["Atatürk Üniversitesi Açıköğretim", "ATA AÖF"],
+    ["KYK", "GSB/KYK"], ["Kredi ve Yurtlar Kurumu", "GSB/KYK"],
+    ["Gençlik ve Spor Bakanlığı", "GSB/KYK"], ["Vakıflar Genel Müdürlüğü", "VGM"],
+    ["VGM", "VGM"], ["TÜBİTAK", "TÜBİTAK"], ["YÖK", "YÖK"],
+    ["Ulusal Ajans", "Ulusal Ajans/Erasmus+"], ["ERASMUS+", "Ulusal Ajans/Erasmus+"],
+    ["Anadolu Lisesi", null], ["Açıköğretim Lisesi", null],
+    ["açıköğretim", null], ["ösymsiz", null], ["xauzef", null],
+  ]) assert.equal(kurumBul(metin), kurum, metin);
+});
+
+test("kaynak cümledeki kurum önceliklidir ve metindeki ilk kurum yedektir", () => {
+  const metin = "ÖSYM duyuruları. AUZEF'in sınavı 14 Aralık. Sonuç 20 Aralık.";
+  assert.deepEqual(ayikla(metin).olaylar.map(k => k.kurum), ["AUZEF", "ÖSYM"]);
+  const alinti = "AUZEF'in sınavı 14 Aralık.";
+  const sonuc = claudeYaniti(yanit([
+    { ...olay, alinti, kurum: "ÖSYM" },
+    { ...olay, alinti, kurum: "Bilinmeyen" },
+    { ...olay, alinti },
+  ]), metin, bugun);
+  assert.deepEqual(sonuc.olaylar.map(k => k.kurum), ["AUZEF", null, "AUZEF"]);
+  assert.equal(sonuc.atilan, 0);
+});
+
+test("kurum ICS başlığını değiştirir ve aynı UID korunur", () => {
+  const cikti = duyuruIcs([{ ...olay, kurum: "ÖSYM" }], bugun);
+  assert.match(cikti, /SUMMARY:\[ÖSYM\] Sınav\r\n/);
+  assert.equal(cikti.match(/UID:.+/)[0], duyuruIcs([olay], bugun).match(/UID:.+/)[0]);
 });

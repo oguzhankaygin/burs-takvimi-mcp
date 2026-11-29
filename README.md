@@ -14,6 +14,9 @@ abone olabilirsin. İlk çevrimiçi yüklemeden sonra takvim çevrimdışı aç�
 Claude’a sor özelliği, filtrelenen kayıtları kopyalayıp kendi Claude hesabında kullanman için
 Claude’u ayrı sekmede açar.
 
+- Duyurulardan tarih ve kurum ayıkla, olayları düzenle ve takvimine aktar.
+- Seçtiğin olayları ve kişisel kayıtlarını hazırlık hatırlatmalarıyla birlikte haftalık listede gör, Markdown olarak kopyala veya yazdır.
+
 Kaynak veri değiştiğinde GitHub Pages için dosyaları proje dizininde yeniden üret:
 
 ```sh
@@ -25,8 +28,9 @@ GitHub Pages yayın kaynağı olarak deponun yayın dalındaki `/docs` klasörü
 ## Duyurudan ekle
 
 1. **Duyurudan ekle** sekmesine duyuru metnini yapıştır ve **Tarihleri ayıkla** düğmesine bas. Bu işlem çevrimdışı çalışır. Yılı belirtilmeyen tarih için duyuru tarihinden (boşsa Türkiye saatine göre bugünden) itibaren ilk uygun yılı önerir.
-2. Önizlemede kaynak cümleleri ve uyarıları incele. Başlığı, tarihi, saati ve türü düzenleyip eklemek istediğin olayları seç. **Seçilenleri .ics olarak indir** düğmesi bir ve yedi gün öncesine hatırlatıcı ekler.
+2. Önizlemede kaynak cümleleri ve uyarıları incele. Başlığı, tarihi, saati, türü ve önerilen kurumu düzenleyip eklemek istediğin olayları seç. **Seçilenleri .ics olarak indir** düğmesi bir ve yedi gün öncesine hatırlatıcı ekler ve kurum seçiliyse etkinlik başlığının başına ekler.
 3. **Kişisel listeme ekle** düğmesiyle güncel olayları **Yaklaşan** sekmesinde **Benim eklediğim** rozetiyle gör. **Kişisel listemi bu tarayıcıda sakla** kutusunu işaretlersen liste sonraki ziyaretlere kalır. Saklama onayı olmadan liste oturumluk çalışır. Her kaydı ayrı ayrı silebilir veya **Verilerimi sil** ile duyuru alanlarını ve kişisel listeyi temizleyebilirsin.
+4. **Haftalık hatırlatma listesi**, seçili önizleme olaylarını ve kişisel kayıtlarını Türkiye takvimine göre Pazartesi başlayan haftalarda gösterir. Varsayılan 8 haftayı 4 veya 16 olarak değiştirebilirsin. Liste sınavdan 7, son başvurudan 3, ödemeden 2 gün önce hazırlık maddesi ekler. Aynı kurumun sınav giriş belgesi kaydı varsa sınav için o kayıt kullanılır. Listeyi **Markdown olarak kopyala** veya **Yazdır** ile dışa aktarabilirsin.
 
 İstersen **Claude’da aç** ile hazırlanan istemi panoya kopyalayıp kendi Claude hesabına yapıştır. Tarayıcı panoya yazamazsa istemi elle kopyalayabilirsin. Claude’un JSON yanıtını **Claude’un yanıtını yapıştır** alanından içe aktar. Geçerli tarih ve duyurudan birebir alıntı içeren olaylar **Claude** rozetiyle önizlemeye eklenir. Duyuru ayıklaması için API anahtarı gerekmez. Metni Claude’a yapıştırırsan Claude ile paylaşmış olursun. Takvime eklemeden önce tarihleri resmi duyurudan kontrol et.
 

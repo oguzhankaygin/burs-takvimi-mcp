@@ -24,7 +24,7 @@ test('Web uygulaması bildirimi ana ekrana eklenebilir ve ikonları mevcut', asy
   assert.match(sayfa, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
   assert.match(sayfa, /<link rel="apple-touch-icon" href="\.\/ikon-192\.png">/);
   const sw = await readFile(new URL('sw.js', kok), 'utf8');
-  for (const dosya of ['manifest.webmanifest', ...new Set(bildirim.icons.map(ikon => ikon.src))]) {
+  for (const dosya of ['manifest.webmanifest', 'lib/haftalik.js', ...new Set(bildirim.icons.map(ikon => ikon.src))]) {
     assert.ok(sw.includes(`./${dosya}`), `${dosya} çevrimdışı önbellekte`);
   }
 });
