@@ -173,28 +173,29 @@ export function duyuruIstemi(metin, referans = istanbulBugun()) {
 }
 
 function* jsonNesneleri(metin) {
-  let bas = -1;
-  let derinlik = 0;
-  let dizgi = false;
-  let kacis = false;
-  for (let i = 0; i < metin.length; i++) {
-    const karakter = metin[i];
-    if (derinlik === 0) {
-      if (karakter === "{") {
-        bas = i;
-        derinlik = 1;
-      }
-    } else if (dizgi) {
-      if (kacis) kacis = false;
-      else if (karakter === "\\") kacis = true;
-      else if (karakter === '"') dizgi = false;
-    } else if (karakter === '"') dizgi = true;
-    else if (karakter === "{") derinlik++;
-    else if (karakter === "}" && --derinlik === 0) {
-      try {
-        yield JSON.parse(metin.slice(bas, i + 1));
-      } catch {
-        // Çevre metindeki JSON olmayan blokları geç.
+  // Her "{" konumundan dengeli bir aday dene (en fazla 200): eşi olmayan bir parantez
+  // sonraki geçerli JSON'u yutmasın. Dizgilerdeki süslü parantezler veri sayılır.
+  let denenen = 0;
+  for (let bas = metin.indexOf("{"); bas >= 0 && denenen < 200; bas = metin.indexOf("{", bas + 1)) {
+    denenen++;
+    let derinlik = 0;
+    let dizgi = false;
+    let kacis = false;
+    for (let i = bas; i < metin.length; i++) {
+      const karakter = metin[i];
+      if (dizgi) {
+        if (kacis) kacis = false;
+        else if (karakter === "\\") kacis = true;
+        else if (karakter === '"') dizgi = false;
+      } else if (karakter === '"') dizgi = true;
+      else if (karakter === "{") derinlik++;
+      else if (karakter === "}" && --derinlik === 0) {
+        try {
+          yield JSON.parse(metin.slice(bas, i + 1));
+        } catch {
+          // Çevre metindeki JSON olmayan blokları geç.
+        }
+        break;
       }
     }
   }

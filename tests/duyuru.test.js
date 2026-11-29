@@ -95,6 +95,14 @@ test("Claude yanıtı çitleri ve dizgi içindeki parantezleri işler, hatalı �
   assert.equal(claudeYaniti(cevap.padEnd(100001), metin), null);
 });
 
+test("eşi olmayan parantez sonraki geçerli yanıtı engellemez", () => {
+  const metin = "Sınav 14 Aralık.";
+  const cevap = yanit([{ ...olay, alinti: metin }]);
+  for (const onsoz of ["Örnek {tarih gibi.\n", 'Not: {"a" ve devamı\n', "{".repeat(5)]) {
+    assert.equal(claudeYaniti(onsoz + cevap, metin, bugun)?.olaylar.length, 1, onsoz);
+  }
+});
+
 test("ICS iki alarmı, kararlı UID'yi, Türkiye saatini ve 75 oktet katlamayı içerir", () => {
   const kayit = { ...olay, baslik: "Ğ;Ö,".repeat(40), saat: "17:30" };
   const cikti = duyuruIcs([kayit, { ...olay, bitis: "2026-12-15" }], bugun);
