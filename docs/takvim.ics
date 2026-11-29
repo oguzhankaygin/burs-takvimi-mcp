@@ -9,11 +9,12 @@ DTSTART;VALUE=DATE:20261012
 DTEND;VALUE=DATE:20261017
 SUMMARY:⚠ KYK burs ve öğrenim kredisi başvurusu
 DESCRIPTION:2026-2027 başvuruları kapandı\; sonuçların 6 Kasım 2026'd
- a açıklandığı bildiriliyor. KYGM sitesinde 2026-11-29 itibarıyla bu 
- başvuruya ait resmi duyuru bulunamadı\; tarihleri e-Devlet'ten kontrol e
- t.\nKaynak: https://kygm.gsb.gov.tr/\nTarihleri resmi kaynaktan kontrol ed
- in.
-URL:https://kygm.gsb.gov.tr/
+ a açıklandığı bildiriliyor. GSB ve KYGM duyurularında 2026-11-29 iti
+ barıyla bu başvuruya ait resmi tarih bulunamadı. Kendi burs/kredi sonuc
+ unu e-Devlet'teki 'Öğrenim / Katkı Kredisi ve Burs Sorgulama' hizmetind
+ en kontrol et.\nKaynak: https://www.turkiye.gov.tr/kyk-ogrenim-katki-kredi
+ si-ve-burs-sorgulama\nTarihleri resmi kaynaktan kontrol edin.
+URL:https://www.turkiye.gov.tr/kyk-ogrenim-katki-kredisi-ve-burs-sorgulama
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER;RELATED=END:-P4D
