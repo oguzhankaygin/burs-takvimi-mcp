@@ -34,6 +34,12 @@ GitHub Pages yayın kaynağı olarak deponun yayın dalındaki `/docs` klasörü
 
 İstersen **Claude’da aç** ile hazırlanan istemi panoya kopyalayıp kendi Claude hesabına yapıştır. Tarayıcı panoya yazamazsa istemi elle kopyalayabilirsin. Claude’un JSON yanıtını **Claude’un yanıtını yapıştır** alanından içe aktar. Geçerli tarih ve duyurudan birebir alıntı içeren olaylar **Claude** rozetiyle önizlemeye eklenir. Duyuru ayıklaması için API anahtarı gerekmez. Metni Claude’a yapıştırırsan Claude ile paylaşmış olursun. Takvime eklemeden önce tarihleri resmi duyurudan kontrol et.
 
+### Duyuruları karşılaştır
+
+**Duyurudan ekle** sekmesinde iki kaynak metnini yan yana yapıştır. Kaynak adreslerini girersen alan adına göre bir güven ipucu görürsün. **Karşılaştır**, çelişen tarihleri, aynı tarihleri ve tek kaynakta geçen olayları alıntılarıyla gösterir. Bu işlem çevrimdışı çalışır. **Örnekle doldur** ile kurgusal bir burs duyurusunu deneyebilirsin.
+
+İstersen **Claude’da aç** ile karşılaştırma istemini kopyala ve dönen JSON’u **Claude’un yanıtını yapıştır** alanında kontrol et. Alıntısı kaynak metninde birebir geçmeyen veya geçersiz tarih içeren maddeler atlanır. Sonuçları **Markdown olarak kopyala** ile alabilir, tarihleri kurumun son resmi duyurusundan kontrol edebilirsin.
+
 Tarayıcı mantığının testlerini Node.js 22 ile `npm test` komutundan çalıştırabilirsin.
 
 ## Kurulum

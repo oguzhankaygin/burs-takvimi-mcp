@@ -110,3 +110,14 @@ fieldset { min-width: 0; margin: 0; border: 1px solid var(--cizgi); border-radiu
   #haftalik h3 { break-after: avoid; }
   #haftalik li { break-inside: avoid; }
 }
+
+#karsilastir { overflow-wrap: anywhere; }
+#karsilastir textarea { max-width: 100%; resize: vertical; }
+.karsilastirma-karti {
+  margin: .75rem 0;
+  border: 1px solid var(--cizgi);
+  border-radius: .6rem;
+  padding: .75rem;
+}
+.karsilastirma-karti h4, .karsilastirma-karti p, .karsilastirma-karti blockquote { margin: .35rem 0; }
+.karsilastirma-karti blockquote { white-space: pre-wrap; }

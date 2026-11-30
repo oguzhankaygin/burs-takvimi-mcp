@@ -2,6 +2,30 @@ import { SINIR, TURLER, KURUMLAR, duyuruAyikla, duyuruIstemi, claudeYaniti, duyu
 import { filtrele, yaklasan, kontrolListesi, istanbulBugun, kayitIcs, claudePrompt, ONCELIKLER } from "./lib/takvim.js";
 import { BOS_HAFTA, haftalikListe, haftaSatiri, haftalikMarkdown } from "./lib/haftalik.js";
 
+async function panoyaKopyala(metin, claudeAc = false) {
+  let kopyalama;
+  try {
+    kopyalama = navigator.clipboard?.writeText(metin);
+  } catch {
+    // Pano kullanılamadığında elle kopyalama alanı gösterilir.
+  }
+  if (claudeAc) window.open("https://claude.ai/new", "_blank", "noopener,noreferrer");
+  try {
+    if (!kopyalama) return false;
+    await kopyalama;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function elleKopyala(alan, metin) {
+  alan.value = metin;
+  alan.parentElement.hidden = false;
+  alan.focus();
+  alan.select();
+}
+
 function baslat() {
   const bul = id => document.getElementById(id);
   const ogrenim = bul("ogrenim");
@@ -149,6 +173,10 @@ function baslat() {
     sor.disabled = !eslesen.length;
   }
 
+  let karsilastirmaYukleniyor;
+  let karsilastirmayiSil;
+  const karsilastirmaBolumu = bul("karsilastir");
+
   function sekmeyeGit(dugme) {
     secili = dugme;
     for (const sekme of sekmeler) {
@@ -159,6 +187,17 @@ function baslat() {
     for (const id of ["panel", "takvim-filtreleri", "takvim-claude"]) bul(id).hidden = duyuruAcik;
     bul("duyuru-panel").hidden = !duyuruAcik;
     if (!duyuruAcik) bul("panel").setAttribute("aria-labelledby", secili.id);
+    if (duyuruAcik && !karsilastirmaYukleniyor) {
+      karsilastirmaYukleniyor = import("./lib/karsilastirma-arayuzu.js").then(({ karsilastirmaArayuzu }) => {
+        karsilastirmaBolumu.querySelector("[role=status]")?.remove();
+        karsilastirmayiSil = karsilastirmaArayuzu(karsilastirmaBolumu, ekle, panoyaKopyala, elleKopyala);
+      }).catch(() => {
+        karsilastirmaYukleniyor = null;
+        const durum = karsilastirmaBolumu.querySelector("[role=status]") ?? ekle(karsilastirmaBolumu, "p", "");
+        durum.setAttribute("role", "status");
+        durum.textContent = "Karşılaştırma yüklenemedi. Sekmeyi yeniden açmayı dene.";
+      });
+    }
     bul("profil").hidden = secili !== kontrol;
     goster();
   }
@@ -179,35 +218,17 @@ function baslat() {
 
   sor.addEventListener("click", async () => {
     const metin = claudePrompt(eslesen);
-    // İki API çağrısını da tıklama sırasında başlat.
-    let kopyalama;
-    try {
-      kopyalama = navigator.clipboard?.writeText(metin);
-    } catch {
-      // Bazı tarayıcılar panoya erişim hatasını eşzamanlı bildirebilir.
-    }
-    window.open("https://claude.ai/new", "_blank", "noopener,noreferrer");
-    try {
-      if (kopyalama) {
-        await kopyalama;
-        bul("elle-kopya").hidden = true;
-        bul("kopya-durum").textContent = "Metin kopyalandı. Claude’a yapıştırabilirsin.";
-        return;
-      }
-    } catch {
-      // Panoya erişim reddedilirse metni seçilebilir olarak göster.
-    }
-    bul("kopya-durum").textContent = "Panoya otomatik kopyalanamadı.";
-    bul("prompt").value = metin;
-    bul("elle-kopya").hidden = false;
-    bul("prompt").focus();
-    bul("prompt").select();
+    const kopyalandi = await panoyaKopyala(metin, true);
+    bul("elle-kopya").hidden = kopyalandi;
+    bul("kopya-durum").textContent = kopyalandi ? "Metin kopyalandı. Claude’a yapıştırabilirsin."
+      : "Panoya otomatik kopyalanamadı.";
+    if (!kopyalandi) elleKopyala(bul("prompt"), metin);
   });
 
   const { listeyiOku, depoYaz, haftalikGoster } = duyuruArayuzu(bul, ekle, indir, yeniListe => {
     kisisel = yeniListe;
     goster();
-  }, () => kisisel);
+  }, () => kisisel, () => karsilastirmayiSil?.());
   let kisisel = listeyiOku();
   let takvimHatasi = false;
   goster();
@@ -233,7 +254,7 @@ function baslat() {
   }
 }
 
-function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir) {
+function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilastirmayiSil) {
   const anahtar = "burs-takvimi-kisisel";
   const metin = bul("duyuru-metin");
   const onay = bul("duyuru-onay");
@@ -362,17 +383,11 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir) {
   });
   bul("haftalik-kopyala").addEventListener("click", async () => {
     const markdown = haftalikMarkdown(haftalariOlustur());
-    const elleKopya = bul("haftalik-elle-kopya");
-    try {
-      await navigator.clipboard.writeText(markdown);
-      elleKopya.hidden = true;
+    if (await panoyaKopyala(markdown)) {
+      bul("haftalik-elle-kopya").hidden = true;
       bul("haftalik-durum").textContent = "Haftalık liste kopyalandı.";
-    } catch {
-      elleKopya.hidden = false;
-      const alan = bul("haftalik-markdown");
-      alan.value = markdown;
-      alan.focus();
-      alan.select();
+    } else {
+      elleKopyala(bul("haftalik-markdown"), markdown);
     }
   });
 
@@ -440,29 +455,11 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir) {
     const sira = ++istemSayaci;
     const istem = duyuruIstemi(metin.value, bul("duyuru-tarih").value || undefined);
     bul("duyuru-elle-kopya").hidden = true;
-    let kopyalama;
-    try {
-      kopyalama = navigator.clipboard?.writeText(istem);
-    } catch {
-      // Eşzamanlı pano hatasında da elle kopyalama seçeneğini göster.
-    }
-    window.open("https://claude.ai/new", "_blank", "noopener");
-    try {
-      if (kopyalama) {
-        await kopyalama;
-        if (sira === istemSayaci) durum.textContent = "İstem panoya kopyalandı. Claude’a yapıştırabilirsin.";
-        return;
-      }
-    } catch {
-      // Pano erişimi reddedildiğinde aşağıdaki alanı göster.
-    }
+    const kopyalandi = await panoyaKopyala(istem, true);
     if (sira !== istemSayaci) return;
-    durum.textContent = "Panoya otomatik kopyalanamadı.";
-    const alan = bul("duyuru-istem");
-    alan.value = istem;
-    bul("duyuru-elle-kopya").hidden = false;
-    alan.focus();
-    alan.select();
+    durum.textContent = kopyalandi ? "İstem panoya kopyalandı. Claude’a yapıştırabilirsin."
+      : "Panoya otomatik kopyalanamadı.";
+    if (!kopyalandi) elleKopyala(bul("duyuru-istem"), istem);
   });
 
   bul("duyuru-aktar").addEventListener("click", () => {
@@ -548,6 +545,7 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir) {
     metin.value = "";
     bul("duyuru-tarih").value = "";
     bul("duyuru-yanit").value = "";
+    karsilastirmayiSil();
     metin.dispatchEvent(new Event("input"));
     if (silindi) depoDurum.textContent = "Duyuru verileri silindi.";
   });

@@ -1,7 +1,7 @@
 "use strict";
 
-const CACHE = "burs-takvimi-v5";
-const DOSYALAR = ["./index.html", "./style.css", "./app.js", "./lib/takvim.js", "./lib/duyuru.js", "./lib/haftalik.js", "./takvim.json",
+const CACHE = "burs-takvimi-v6";
+const DOSYALAR = ["./index.html", "./style.css", "./app.js", "./lib/takvim.js", "./lib/duyuru.js", "./lib/haftalik.js", "./lib/karsilastir.js", "./lib/karsilastirma-arayuzu.js", "./takvim.json",
   "./manifest.webmanifest", "./ikon.svg", "./ikon-192.png", "./ikon-512.png"];
 const KOK = new URL("./", self.location.href).href;
 const URLLER = DOSYALAR.map(dosya => new URL(dosya, KOK).href);

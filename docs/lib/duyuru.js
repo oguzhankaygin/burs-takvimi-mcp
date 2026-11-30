@@ -172,7 +172,7 @@ export function duyuruIstemi(metin, referans = istanbulBugun()) {
   ].join("\n");
 }
 
-function* jsonNesneleri(metin) {
+export function* jsonNesneleri(metin) {
   // Her "{" konumundan dengeli bir aday dene (en fazla 200): eşi olmayan bir parantez
   // sonraki geçerli JSON'u yutmasın. Dizgilerdeki süslü parantezler veri sayılır.
   let denenen = 0;
