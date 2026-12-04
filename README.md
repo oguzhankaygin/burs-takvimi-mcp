@@ -51,7 +51,7 @@ kiralamak veya hesap açmak gerekmez. Hazır bağlantılar yaklaşan başvurular
 doğrulanmamış kayıtları ve lisansa uygun kayıtları sorgular. Her örneğin SQL’ini
 kopyalayıp düzenleyebilirsin. [Datasette Lite belgeleri](https://github.com/simonw/datasette-lite#loading-sqlite-databases)
 
-Datasette Lite ilk açılışta büyük bir Python ortamı indirir. Mobil veri
+Datasette Lite ilk açılışta tarayıcına yaklaşık 14 MB’lık bir Python ortamı indirir ve 15-20 saniyede açılır. Mobil veri
 kullanıyorsan bunu göz önünde bulundur. Datasette Lite internet bağlantısı
 gerektirir. Site bir kez çevrimiçi açılıp önbellek hazırlandıktan sonra
 **Takvimi indir** bağlantılarıyla SQLite ve Excel için BOM’lu UTF-8 CSV
