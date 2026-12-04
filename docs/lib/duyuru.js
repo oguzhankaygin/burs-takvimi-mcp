@@ -39,6 +39,8 @@ const TAM = String.raw`(?:\d{4}-\d{2}-\d{2}|${SAYISAL}|${AYLI})`;
 const AYIR = String.raw`[ \t]*[-–—][ \t]*`;
 const KISA = String.raw`\d{1,2}${AYIR}(?:\d{1,2}\.\d{1,2}\.\d{4}|${AYLI})`;
 const TARIH = new RegExp(String.raw`(?<![\p{L}\p{N}_./+–—-])(?:${TAM}${AYIR}${TAM}|${KISA}|${TAM})(?![\p{L}\p{N}_/]|[.\-–—]\d)`, "gu");
+const TAM_ARALIK = new RegExp(String.raw`^(${TAM})${AYIR}(${TAM})$`, "u");
+const KISA_ARALIK = new RegExp(String.raw`^(\d{1,2})${AYIR}(\d{1,2}\.\d{1,2}\.\d{4}|${AYLI})$`, "u");
 const GUN = "pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar";
 const TARIH_SONU = new RegExp(String.raw`^(?:['’](?:da|de|ta|te|den|dan|ten|tan|inde|ında|unda|ünde|i|ı|u|ü)(?!\p{L}))?[, (]*(?:(?:${GUN}|tarihinde|günü)(?!\p{L})[, )]*){0,2}(?:saat[ \t]+)?`, "u");
 const SAAT = /^([01]?\d|2[0-3])[:.]([0-5]\d)(?!\d|[. :]\d{2}\.)/u;
@@ -78,8 +80,8 @@ function enYakin(parca, referans) {
 }
 
 function tarihler(metin, referans) {
-  const tamAralik = metin.match(new RegExp(String.raw`^(${TAM})${AYIR}(${TAM})$`, "u"));
-  const kisaAralik = metin.match(new RegExp(String.raw`^(\d{1,2})${AYIR}(\d{1,2}\.\d{1,2}\.\d{4}|${AYLI})$`, "u"));
+  const tamAralik = metin.match(TAM_ARALIK);
+  const kisaAralik = tamAralik ? null : metin.match(KISA_ARALIK);
   const aralik = tamAralik || kisaAralik;
   const son = aralik ? bilesen(aralik[2]) : null;
   const ilk = kisaAralik ? { ...son, gun: Number(aralik[1]) } : bilesen(tamAralik ? aralik[1] : metin);
@@ -102,20 +104,33 @@ function turBul(metin) {
   // "Sınav giriş belgeleri 28.11" sınav günü değildir; ayrı hatırlatılır.
   if (/giriş\s+belge|sınav\s+(?:yer|bina|salon)/u.test(metin)) return "belge";
   if (/sınav/u.test(metin)) return "sinav";
-  if (/başlangıç|başvur\p{L}*[^;]*başlayacak/u.test(metin)) return "basvuru_baslangic";
+  if (metin.includes("başlangıç") || /başvur/u.test(metin.slice(0, Math.max(0, metin.lastIndexOf("başlayacak"))))) return "basvuru_baslangic";
   return "diger";
 }
 
 export function duyuruAyikla(metin, referans = istanbulBugun(), bugun = istanbulBugun()) {
   const olaylar = [];
   let atilan = 0;
+  const incelenenCumleler = new Map();
   const metinKurumu = kurumBul(metin);
   // Rakamların arasındaki noktalar tarih, saat ve ondalık sayı içinde kalır.
   for (const cumle of normalizeSatir(metin).split(/\n|(?<=[!?])\s+|(?<=\.)(?!\d)\s+/u)) {
     const alinti = cumle.trim();
+    if (!/[0-9]/u.test(alinti)) continue;
+    const oncekiCumle = incelenenCumleler.get(alinti);
+    if (oncekiCumle) {
+      for (const olay of oncekiCumle.olaylar) olaylar.push({ ...olay });
+      atilan += oncekiCumle.atilan;
+      continue;
+    }
+    const ilkOlay = olaylar.length;
+    const ilkAtilan = atilan;
     const kucuk = alinti.toLocaleLowerCase("tr");
     const eslesmeler = [...kucuk.matchAll(TARIH)];
-    if (!eslesmeler.length) continue;
+    if (!eslesmeler.length) {
+      incelenenCumleler.set(alinti, { olaylar: [], atilan: 0 });
+      continue;
+    }
     const kurum = kurumBul(alinti) ?? metinKurumu;
     for (const [i, eslesme] of eslesmeler.entries()) {
       const son = eslesme.index + eslesme[0].length;
@@ -144,6 +159,7 @@ export function duyuruAyikla(metin, referans = istanbulBugun(), bugun = istanbul
         alinti, belirsiz: belirsiz || tahmin, not: uyarilar.join(" · "),
       });
     }
+    incelenenCumleler.set(alinti, { olaylar: olaylar.slice(ilkOlay), atilan: atilan - ilkAtilan });
   }
   return { olaylar, atilan };
 }
@@ -175,51 +191,81 @@ export function duyuruIstemi(metin, referans = istanbulBugun()) {
 export function* jsonNesneleri(metin) {
   // Her "{" konumundan dengeli bir aday dene (en fazla 200): eşi olmayan bir parantez
   // sonraki geçerli JSON'u yutmasın. Dizgilerdeki süslü parantezler veri sayılır.
+  const son = metin.lastIndexOf("}");
+  if (son < 0) return;
+  // Sağdan sola, dizgileri ve dengeli iç blokları tek adımda geçecek konumları hesapla.
+  const kapanislar = new Int32Array(son + 2).fill(-1);
+  let sonrakiTirnak = -1;
+  for (let i = son; i >= 0; i--) {
+    const karakter = metin.charCodeAt(i);
+    if (karakter === 125) kapanislar[i] = i;
+    else if (karakter === 123) {
+      const kapanis = kapanislar[i + 1];
+      if (kapanis >= 0) kapanislar[i] = kapanislar[kapanis + 1];
+    } else if (karakter === 34) {
+      if (sonrakiTirnak >= 0) kapanislar[i] = kapanislar[sonrakiTirnak + 1];
+      let kacis = i;
+      while (kacis > 0 && metin.charCodeAt(kacis - 1) === 92) kacis--;
+      if ((i - kacis) % 2 === 0) sonrakiTirnak = i;
+    } else kapanislar[i] = kapanislar[i + 1];
+  }
+
+  const ilkAlan = /[ \t\r\n]*["}]/y;
   let denenen = 0;
-  for (let bas = metin.indexOf("{"); bas >= 0 && denenen < 200; bas = metin.indexOf("{", bas + 1)) {
+  for (let bas = metin.indexOf("{"); bas >= 0 && bas < son && denenen < 200; bas = metin.indexOf("{", bas + 1)) {
     denenen++;
-    let derinlik = 0;
-    let dizgi = false;
-    let kacis = false;
-    for (let i = bas; i < metin.length; i++) {
-      const karakter = metin[i];
-      if (dizgi) {
-        if (kacis) kacis = false;
-        else if (karakter === "\\") kacis = true;
-        else if (karakter === '"') dizgi = false;
-      } else if (karakter === '"') dizgi = true;
-      else if (karakter === "{") derinlik++;
-      else if (karakter === "}" && --derinlik === 0) {
-        try {
-          yield JSON.parse(metin.slice(bas, i + 1));
-        } catch {
-          // Çevre metindeki JSON olmayan blokları geç.
-        }
-        break;
-      }
+    const kapanis = kapanislar[bas + 1];
+    ilkAlan.lastIndex = bas + 1;
+    if (kapanis < 0 || !ilkAlan.test(metin)) continue;
+    try {
+      yield JSON.parse(metin.slice(bas, kapanis + 1));
+    } catch {
+      // Çevre metindeki JSON olmayan blokları geç.
     }
   }
 }
 
-function* yanitNesneleri(yanit) {
-  for (const blok of yanit.matchAll(/```(?:json)?[ \t]*\r?\n([\s\S]*?)```/g)) {
-    yield* jsonNesneleri(blok[1]);
+export function alintiNormalizeEt(metin) {
+  return metin.replace(/\s+/gu, " ").replace(/[‘’]/gu, "'")
+    .replace(/[“”]/gu, '"').replace(/[‐‑‒–—−]/gu, "-").trim();
+}
+
+export function alintiVar(metin, alinti) {
+  const parcalar = alintiNormalizeEt(alinti).split(/\.{3}|…/u).map(parca => parca.trim()).filter(Boolean);
+  let konum = 0;
+  for (const parca of parcalar) {
+    const bulunan = metin.indexOf(parca, konum);
+    if (bulunan < 0) return false;
+    konum = bulunan + parca.length;
   }
-  yield* jsonNesneleri(yanit);
+  return parcalar.length > 0;
+}
+
+export function kisalt(metin, sinir) {
+  return typeof metin === "string" ? metin.trim().slice(0, sinir) : "";
+}
+
+export function maddeListesi(liste) {
+  return liste.map(madde => kisalt(madde, 500)).filter(Boolean);
 }
 
 export function claudeYaniti(yanit, duyuru, bugun = istanbulBugun()) {
   if (yanit.length > SINIR) return null;
   const metin = normalizeSatir(duyuru);
   const metinKurumu = kurumBul(metin);
-  for (const veri of yanitNesneleri(yanit)) {
-    if (![veri.olaylar, veri.yapilacaklar, veri.dogrulanacaklar].every(Array.isArray)) continue;
+  const kaynak = alintiNormalizeEt(metin);
+  for (const veri of jsonNesneleri(yanit)) {
+    if (!Array.isArray(veri.olaylar)) continue;
+    const yapilacakListe = Array.isArray(veri.yapilacaklar) ? veri.yapilacaklar : [];
+    const dogrulamaListe = Array.isArray(veri.dogrulanacaklar) ? veri.dogrulanacaklar : [];
     const olaylar = [];
-    for (const olay of veri.olaylar) {
-      if (!olayGecerli(olay) || !METIN(olay.alinti, 4000) || !olay.alinti.trim() ||
-          !METIN(olay.not, 1000) || typeof olay.belirsiz !== "boolean") continue;
-      const alinti = normalizeSatir(olay.alinti);
-      if (!metin.includes(alinti)) continue;
+    for (const aday of veri.olaylar) {
+      const olay = { ...aday, baslik: kisalt(aday?.baslik, 200) };
+      if (!olayGecerli(olay) || !METIN(olay.alinti, SINIR) ||
+          typeof olay.not !== "string" || typeof olay.belirsiz !== "boolean") continue;
+      const alinti = normalizeSatir(olay.alinti).trim();
+      if (!alintiVar(kaynak, alinti)) continue;
+      olay.not = kisalt(olay.not, 1000);
       const not = [olay.not, olay.belirsiz && "Belirsiz tarih", olay.baslangic < bugun && "Geçmiş tarih"]
         .filter(Boolean).join(" · ");
       const kurum = Object.hasOwn(olay, "kurum") && !KURUMLAR.includes(olay.kurum)
@@ -229,10 +275,10 @@ export function claudeYaniti(yanit, duyuru, bugun = istanbulBugun()) {
         saat: olay.saat, alinti, belirsiz: olay.belirsiz, not, claude: true,
       });
     }
-    const yapilacaklar = veri.yapilacaklar.filter(madde => METIN(madde, 500) && madde.trim());
-    const dogrulanacaklar = veri.dogrulanacaklar.filter(madde => METIN(madde, 500) && madde.trim());
+    const yapilacaklar = maddeListesi(yapilacakListe);
+    const dogrulanacaklar = maddeListesi(dogrulamaListe);
     return { olaylar, yapilacaklar, dogrulanacaklar,
-      atilan: veri.olaylar.length + veri.yapilacaklar.length + veri.dogrulanacaklar.length
+      atilan: veri.olaylar.length + yapilacakListe.length + dogrulamaListe.length
         - olaylar.length - yapilacaklar.length - dogrulanacaklar.length };
   }
   return null;

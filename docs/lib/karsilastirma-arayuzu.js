@@ -137,7 +137,8 @@ export function karsilastirmaArayuzu(bolum, ekle, panoyaKopyala, elleKopyala) {
     if (yerel) {
       grup("Çelişen tarihler", yerel.celisen.map(olayKarti), true);
       grup("Aynı tarihler", yerel.ayni.map(olayKarti));
-      grup("Yalnız bir kaynakta olanlar", [...yerel.yalnizA, ...yerel.yalnizB].map(olayKarti));
+      const kalanBaslik = yerel.aramaSinirlandi ? "Eşleşmesi belirlenemeyen olaylar" : "Yalnız bir kaynakta olanlar";
+      grup(kalanBaslik, [...yerel.yalnizA, ...yerel.yalnizB].map(olayKarti));
     }
     if (claude) {
       grup("Claude’un işaretlediği çelişkiler", claude.celiskiler.map(madde => ({
@@ -179,7 +180,12 @@ export function karsilastirmaArayuzu(bolum, ekle, panoyaKopyala, elleKopyala) {
     const kaynaklar = kaynaklariOku();
     if (!kaynaklar) return;
     yerel = duyuruKarsilastir(...kaynaklar);
-    durum.textContent = `${yerel.celisen.length} çelişki, ${yerel.ayni.length} eşleşme, ${yerel.yalnizA.length + yerel.yalnizB.length} tek kaynaklı olay bulundu.`;
+    const kalan = yerel.yalnizA.length + yerel.yalnizB.length;
+    const kalanEtiketi = yerel.aramaSinirlandi ? "eşleşmesi belirlenemeyen olay" : "tek kaynaklı olay";
+    durum.textContent = `${yerel.celisen.length} çelişki, ${yerel.ayni.length} eşleşme, ${kalan} ${kalanEtiketi} bulundu.`;
+    if (yerel.aramaSinirlandi) {
+      durum.textContent += " Benzer başlık araması sınıra ulaştı. Kalan olayları karşılaştırmak için metinleri böl.";
+    }
     goster(kaynaklar);
   });
   claudeAc.addEventListener("click", async () => {

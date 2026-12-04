@@ -1,8 +1,10 @@
 """MCP sunucusunu veya terminal arayüzünü başlat."""
 
 import argparse
+import json
 import sys
 
+from .arsiv import ice_aktar, sorgula
 from .data import KATEGORILER, OGRENIM, bugun, takvimi_yukle
 from .server import sun
 from .site import siteyi_derle
@@ -34,6 +36,15 @@ def _ayristirici():
     kontrol.add_argument("--burs-aliyor-mu", action=argparse.BooleanOptionalAction)
 
     komutlar.add_parser("kaynaklar", help="Resmi kaynakları göster").set_defaults(arac="kaynaklar")
+    arsiv = kipler.add_parser("arsiv", help="Kişisel duyuru arşivini yönet")
+    arsiv_komutlari = arsiv.add_subparsers(dest="komut", required=True)
+    aktar = arsiv_komutlari.add_parser("ice-aktar", help="JSON veya CSV dosyasından duyuru ekle")
+    aktar.add_argument("dosya")
+    sorgu = arsiv_komutlari.add_parser("sorgu", help="Salt okunur SQL sorgusu çalıştır")
+    sorgu.add_argument("sql")
+    sorgu.add_argument("--json", action="store_true")
+    for komut in (aktar, sorgu):
+        komut.add_argument("--db", required=True, help="Arşiv veritabanı")
     return ayr
 
 
@@ -64,12 +75,30 @@ def _cli(sonuc):
     print(sonuc["uyari"])
 
 
+def _arsiv(secenekler):
+    if secenekler.komut == "ice-aktar":
+        print(f"{ice_aktar(secenekler.dosya, secenekler.db)} yeni duyuru eklendi.")
+        return
+    basliklar, satirlar = sorgula(secenekler.db, secenekler.sql)
+    if secenekler.json:
+        print(json.dumps([dict(zip(basliklar, satir)) for satir in satirlar],
+                         ensure_ascii=False, default=str))
+    else:
+        print(tablo(basliklar, [
+            tuple(str(deger) if deger is not None else "—" for deger in satir)
+            for satir in satirlar
+        ]))
+
+
 def main():
     ayristirici = _ayristirici()
     secenekler = ayristirici.parse_args()
     try:
         if secenekler.kip == "build-site":
             siteyi_derle()
+            return 0
+        if secenekler.kip == "arsiv":
+            _arsiv(secenekler)
             return 0
         veri = takvimi_yukle()
         if secenekler.kip == "cli":

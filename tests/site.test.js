@@ -69,6 +69,8 @@ test("Claude metni filtreye uyan kayıtları ve doğrulama durumunu içerir", ()
   const liste = [kayit("a", { baslik: "KYK yurdu", kategori: "kyk-yurt" }), kayit("b")];
   const prompt = claudePrompt(filtrele(liste, { kategori: "kyk-yurt" }));
   assert.match(prompt, /Türkçe/);
-  assert.match(prompt, /KYK yurdu.*Doğrulanmadı.*https:\/\/example.com/);
+  const kayitlar = JSON.parse(prompt.split("\n").at(-2));
+  assert.deepEqual(kayitlar.map(k => [k.baslik, k.dogrulandi, k.kaynak_url]),
+    [["KYK yurdu", false, "https://example.com/"]]);
   assert.doesNotMatch(prompt, /ÖĞRENİM bursu/);
 });

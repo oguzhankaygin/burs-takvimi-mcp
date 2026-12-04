@@ -1,4 +1,4 @@
-import { SINIR, duyuruAyikla, jsonNesneleri, tarihGecerli } from "./duyuru.js";
+import { SINIR, duyuruAyikla, jsonNesneleri, tarihGecerli, alintiNormalizeEt, alintiVar, kisalt, maddeListesi } from "./duyuru.js";
 import { istanbulBugun } from "./takvim.js";
 
 const RESMI = "Resmi kurum sitesi";
@@ -62,30 +62,76 @@ export function duyuruKarsilastir(a, b, referans, bugun = istanbulBugun()) {
   const eslesenB = new Set();
   const sonuc = { ayni: [], celisen: [], yalnizA: [], yalnizB: [] };
 
-  // Güçlü eşleşmeleri ayır ki bir kurumun farklı etkinlikleri birbirinin eşini almasın.
+  function eslestir(sol, sag) {
+    eslesenA.add(sol);
+    eslesenB.add(sag);
+    const grup = tarihAyni(sol.olay, sag.olay) ? sonuc.ayni : sonuc.celisen;
+    grup.push({ a: sol.olay, b: sag.olay });
+  }
+
+  function anahtar({ olay, sozcukler }) {
+    return JSON.stringify([olay.kurum, olay.tur, olay.baslangic, olay.bitis, olay.saat, [...sozcukler].sort()]);
+  }
+
+  // Tam eşleşmeleri sırayla tüket. Aday listelerini baştan taramak uzun duyurularda pahalıdır.
+  const kesinAdaylar = new Map();
+  for (const sag of olaylarB) {
+    if (!sag.olay.kurum || !sag.sozcukler.size) continue;
+    const kimlik = anahtar(sag);
+    if (!kesinAdaylar.has(kimlik)) kesinAdaylar.set(kimlik, { adaylar: [], sira: 0 });
+    kesinAdaylar.get(kimlik).adaylar.push(sag);
+  }
+  for (const sol of olaylarA) {
+    if (!sol.olay.kurum || !sol.sozcukler.size) continue;
+    const aday = kesinAdaylar.get(anahtar(sol));
+    if (aday && aday.sira < aday.adaylar.length) eslestir(sol, aday.adaylar[aday.sira++]);
+  }
+
   const asamalar = [
-    { kurumlaEsles: true, esik: 1, tarihEslesmeli: true },
     { kurumlaEsles: true, esik: 1 },
     { kurumlaEsles: true, esik: 0.5 },
-    // Ortak sözcük yoksa yalnızca iki tarafta da o tür+kurumdan tek eşleşmemiş olay kalmışsa eşleştir.
     { kurumlaEsles: true, esik: 0, tekAday: true },
     { kurumlaEsles: false, esik: 0.5 },
   ];
-  const tekKalan = (liste, eslesen, olay) => liste.filter(aday => !eslesen.has(aday) &&
-    aday.olay.tur === olay.tur && aday.olay.kurum === olay.kurum).length === 1;
-  for (const { kurumlaEsles, esik, tarihEslesmeli, tekAday } of asamalar) {
-    for (const sol of olaylarA) {
-      if (eslesenA.has(sol)) continue;
+  const grupKimligi = ({ olay }) => JSON.stringify([olay.kurum, olay.tur]);
+  const tekAdaylar = liste => {
+    const gruplar = new Map();
+    for (const aday of liste) {
+      const kimlik = grupKimligi(aday);
+      gruplar.set(kimlik, gruplar.has(kimlik) ? null : aday);
+    }
+    return gruplar;
+  };
+
+  // Benzer başlık araması için iş miktarını girdi uzunluğuyla sınırla.
+  let kalanDeneme = 20_000 + (a?.metin?.length ?? 0) + (b?.metin?.length ?? 0);
+  asama: for (const { kurumlaEsles, esik, tekAday } of asamalar) {
+    const kalanA = olaylarA.filter(aday => !eslesenA.has(aday));
+    const kalanB = olaylarB.filter(aday => !eslesenB.has(aday));
+    if (tekAday) {
+      const tekB = tekAdaylar(kalanB);
+      for (const sol of tekAdaylar(kalanA).values()) {
+        if (!sol?.olay.kurum) continue;
+        const sag = tekB.get(grupKimligi(sol));
+        if (sag) eslestir(sol, sag);
+      }
+      continue;
+    }
+    for (const sol of kalanA) {
+      if (!sol.sozcukler.size) continue;
       let eslesme;
       let enIyiPuan = -1;
-      for (const sag of olaylarB) {
-        if (eslesenB.has(sag) || sol.olay.tur !== sag.olay.tur) continue;
+      for (const sag of kalanB) {
+        if (kalanDeneme-- <= 0) {
+          sonuc.aramaSinirlandi = true;
+          break asama;
+        }
+        if (eslesenB.has(sag) || !sag.sozcukler.size || sol.olay.tur !== sag.olay.tur) continue;
         const ikiKurum = Boolean(sol.olay.kurum && sag.olay.kurum);
         if (ikiKurum !== kurumlaEsles || (ikiKurum && sol.olay.kurum !== sag.olay.kurum)) continue;
         const benzer = benzerlik(sol.sozcukler, sag.sozcukler);
+        if (benzer < esik) continue;
         const ayniTarih = tarihAyni(sol.olay, sag.olay);
-        if (benzer < esik || (tarihEslesmeli && !ayniTarih)) continue;
-        if (tekAday && (!tekKalan(olaylarA, eslesenA, sol.olay) || !tekKalan(olaylarB, eslesenB, sag.olay))) continue;
         const puan = 2 * benzer + (ayniTarih ? 0.01 : 0);
         if (puan > enIyiPuan) {
           eslesme = sag;
@@ -93,11 +139,7 @@ export function duyuruKarsilastir(a, b, referans, bugun = istanbulBugun()) {
           if (benzer === 1 && ayniTarih) break;
         }
       }
-      if (!eslesme) continue;
-      eslesenA.add(sol);
-      eslesenB.add(eslesme);
-      const grup = tarihAyni(sol.olay, eslesme.olay) ? sonuc.ayni : sonuc.celisen;
-      grup.push({ a: sol.olay, b: eslesme.olay });
+      if (eslesme) eslestir(sol, eslesme);
     }
   }
   sonuc.yalnizA = olaylarA.filter(sol => !eslesenA.has(sol)).map(sol => ({ a: sol.olay, b: null }));
@@ -118,9 +160,6 @@ export function karsilastirmaIstemi(a, b, bugun = istanbulBugun()) {
   ].join("\n");
 }
 
-const satirlariNormalizeEt = metin => metin.replace(/\r\n?/g, "\n");
-const metinGecerli = (metin, sinir) => typeof metin === "string" && metin.length <= sinir && Boolean(metin.trim());
-
 // Claude'un verdiği tarih, alıntıdan kurallı olarak da çıkarılabilmeli; uydurulan tarih atılır.
 function tarihAlintida(tarih, alinti, referans) {
   return duyuruAyikla(alinti, referans, referans).olaylar
@@ -129,24 +168,26 @@ function tarihAlintida(tarih, alinti, referans) {
 
 export function karsilastirmaYaniti(yanit, a, b, bugun = istanbulBugun()) {
   if (typeof yanit !== "string" || yanit.length > SINIR) return null;
-  const aMetin = satirlariNormalizeEt(a?.metin ?? "");
-  const bMetin = satirlariNormalizeEt(b?.metin ?? "");
+  const aMetin = alintiNormalizeEt(a?.metin ?? "");
+  const bMetin = alintiNormalizeEt(b?.metin ?? "");
   for (const veri of jsonNesneleri(yanit)) {
-    if (!Array.isArray(veri.celiskiler) || !Array.isArray(veri.dogrulanacaklar)) continue;
+    if (!Array.isArray(veri.celiskiler)) continue;
+    const dogrulamaListe = Array.isArray(veri.dogrulanacaklar) ? veri.dogrulanacaklar : [];
     const celiskiler = [];
     for (const madde of veri.celiskiler) {
       if (!madde) continue;
-      const { konu, a_alinti, b_alinti, a_tarih, b_tarih, aciklama } = madde;
-      if (!metinGecerli(konu, 200) || !metinGecerli(aciklama, 1000) ||
-          !metinGecerli(a_alinti, 4000) || !metinGecerli(b_alinti, 4000) ||
+      const { a_alinti, b_alinti, a_tarih, b_tarih } = madde;
+      const konu = kisalt(madde.konu, 200);
+      const aciklama = kisalt(madde.aciklama, 1000);
+      if (!konu || !aciklama || typeof a_alinti !== "string" || typeof b_alinti !== "string" ||
           !tarihGecerli(a_tarih) || !tarihGecerli(b_tarih)) continue;
-      if (!aMetin.includes(satirlariNormalizeEt(a_alinti)) || !bMetin.includes(satirlariNormalizeEt(b_alinti))) continue;
+      if (!alintiVar(aMetin, a_alinti) || !alintiVar(bMetin, b_alinti)) continue;
       if (!tarihAlintida(a_tarih, a_alinti, bugun) || !tarihAlintida(b_tarih, b_alinti, bugun)) continue;
       celiskiler.push({ konu, a_alinti, b_alinti, a_tarih, b_tarih, aciklama });
     }
-    const dogrulanacaklar = veri.dogrulanacaklar.filter(madde => metinGecerli(madde, 500));
+    const dogrulanacaklar = maddeListesi(dogrulamaListe);
     return { celiskiler, dogrulanacaklar,
-      atilan: veri.celiskiler.length + veri.dogrulanacaklar.length - celiskiler.length - dogrulanacaklar.length };
+      atilan: veri.celiskiler.length + dogrulamaListe.length - celiskiler.length - dogrulanacaklar.length };
   }
   return null;
 }

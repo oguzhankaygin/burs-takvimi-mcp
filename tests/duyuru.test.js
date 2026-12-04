@@ -87,11 +87,12 @@ test("Claude yanıtı çitleri ve dizgi içindeki parantezleri işler, hatalı �
     { ...olay, saat: "24:00" }, { ...olay, baslik: "x".repeat(201) }],
   ["Takvimi aç", false], ["Resmi duyuru"]);
   const sonuc = claudeYaniti("Önsöz {örnek\n```json\n" + cevap + "\n``` devam", metin, bugun);
-  assert.deepEqual(sonuc.olaylar, [{ ...gecerli, kurum: null, alinti: metin.replace("\r", ""), claude: true }]);
-  assert.equal(sonuc.atilan, 6);
+  assert.deepEqual(sonuc.olaylar.slice(0, 1), [{ ...gecerli, kurum: null, alinti: metin.replace("\r", ""), claude: true }]);
+  assert.equal(sonuc.atilan, 5);
+  assert.equal(sonuc.olaylar[1].baslik.length, 200);
   assert.deepEqual(sonuc.yapilacaklar, ["Takvimi aç"]);
   assert.deepEqual(sonuc.dogrulanacaklar, ["Resmi duyuru"]);
-  assert.equal(claudeYaniti('{"olaylar":[]}', metin), null);
+  assert.deepEqual(claudeYaniti('{"olaylar":[]}', metin).yapilacaklar, []);
   assert.equal(claudeYaniti(cevap.padEnd(100001), metin), null);
 });
 
@@ -148,4 +149,14 @@ test("kurum ICS başlığını değiştirir ve aynı UID korunur", () => {
   const cikti = duyuruIcs([{ ...olay, kurum: "ÖSYM" }], bugun);
   assert.match(cikti, /SUMMARY:\[ÖSYM\] Sınav\r\n/);
   assert.equal(cikti.match(/UID:.+/)[0], duyuruIcs([olay], bugun).match(/UID:.+/)[0]);
+});
+
+test("Claude yanıtı ilk uygun nesneyi seçer ve kısaltılmış alıntıyı doğrular", () => {
+  const metin = "Sınav  “A”\n\t– 14 Aralık. Güncel duyuru burada.";
+  const gecerli = { ...olay, alinti: 'Sınav "A" - … Güncel duyuru' };
+  const veri = { olaylar: [gecerli, { ...olay, alinti: "duyuru … Sınav" }], ek: true };
+  const sonuc = claudeYaniti(JSON.stringify(veri) + "\n```json\n" + yanit([]) + "\n```", metin, bugun);
+  assert.deepEqual(sonuc.olaylar.map(k => k.alinti), [gecerli.alinti]);
+  assert.equal(sonuc.atilan, 1);
+  assert.deepEqual(sonuc.dogrulanacaklar, []);
 });

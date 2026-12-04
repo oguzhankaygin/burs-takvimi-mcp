@@ -86,7 +86,7 @@ test("Yanıt eşi olmayan parantezden sonra okunur, birebir alıntı ve ISO tari
     dogrulanacaklar: ["Başvuruyu kontrol et", 3],
   }) + "\n```";
   assert.deepEqual(karsilastirmaYaniti(yanit, kaynak("Burs\r\n2027-03-01"), kaynak("Burs 2027-03-02"), bugun), {
-    celiskiler: [gecerli], dogrulanacaklar: ["Başvuruyu kontrol et"], atilan: 8,
+    celiskiler: [gecerli, { ...gecerli, konu: "x".repeat(200) }], dogrulanacaklar: ["Başvuruyu kontrol et"], atilan: 7,
   });
   assert.equal(karsilastirmaYaniti("{}", {}, {}), null);
   assert.equal(karsilastirmaYaniti(" ".repeat(100001), {}, {}), null);
@@ -101,4 +101,12 @@ test("ortak sözcüğü olmayan aynı kurum olayları birden çok aday varsa eş
   assert.equal(sonuc.yalnizA.length + sonuc.yalnizB.length, 4);
   const tek = duyuruKarsilastir(kaynak("ÖSYM YKS sınavı 20 Haziran 2027."), kaynak("ÖSYM sınav günü 21 Haziran 2027."), bugun, bugun);
   assert.equal(tek.celisen.length, 1);
+});
+
+test("Karşılaştırma yanıtı eksik boş listeyi ve biçimi değişen alıntıları kabul eder", () => {
+  const gecerli = { konu: "Burs", a_alinti: '“Burs” … 2027-05-04', b_alinti: "Burs - 2027-05-05",
+    a_tarih: "2027-05-04", b_tarih: "2027-05-05", aciklama: "Tarih değişmiş." };
+  const yanit = 'Örnek {tarih gibi.\n' + JSON.stringify({ celiskiler: [gecerli] });
+  assert.deepEqual(karsilastirmaYaniti(yanit, kaynak('"Burs"\t için 2027-05-04'),
+    kaynak("Burs   – 2027-05-05"), bugun), { celiskiler: [gecerli], dogrulanacaklar: [], atilan: 0 });
 });

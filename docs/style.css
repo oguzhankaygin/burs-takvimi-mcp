@@ -121,3 +121,9 @@ fieldset { min-width: 0; margin: 0; border: 1px solid var(--cizgi); border-radiu
 }
 .karsilastirma-karti h4, .karsilastirma-karti p, .karsilastirma-karti blockquote { margin: .35rem 0; }
 .karsilastirma-karti blockquote { white-space: pre-wrap; }
+
+input, select, textarea { font-size: max(1rem, 16px); }
+.onay-kutusu { min-height: 24px; }
+#sql-ornekler h3 { margin: 0; font-size: 1rem; }
+#sql-ornekler pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#sql-ornekler [role="status"]:not(:empty) { margin-top: .5rem; }

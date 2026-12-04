@@ -32,15 +32,58 @@ GitHub Pages yayın kaynağı olarak deponun yayın dalındaki `/docs` klasörü
 3. **Kişisel listeme ekle** düğmesiyle güncel olayları **Yaklaşan** sekmesinde **Benim eklediğim** rozetiyle gör. **Kişisel listemi bu tarayıcıda sakla** kutusunu işaretlersen liste sonraki ziyaretlere kalır. Saklama onayı olmadan liste oturumluk çalışır. Her kaydı ayrı ayrı silebilir veya **Verilerimi sil** ile duyuru alanlarını ve kişisel listeyi temizleyebilirsin.
 4. **Haftalık hatırlatma listesi**, seçili önizleme olaylarını ve kişisel kayıtlarını Türkiye takvimine göre Pazartesi başlayan haftalarda gösterir. Varsayılan 8 haftayı 4 veya 16 olarak değiştirebilirsin. Liste sınavdan 7, son başvurudan 3, ödemeden 2 gün önce hazırlık maddesi ekler. Aynı kurumun sınav giriş belgesi kaydı varsa sınav için o kayıt kullanılır. Listeyi **Markdown olarak kopyala** veya **Yazdır** ile dışa aktarabilirsin.
 
-İstersen **Claude’da aç** ile hazırlanan istemi panoya kopyalayıp kendi Claude hesabına yapıştır. Tarayıcı panoya yazamazsa istemi elle kopyalayabilirsin. Claude’un JSON yanıtını **Claude’un yanıtını yapıştır** alanından içe aktar. Geçerli tarih ve duyurudan birebir alıntı içeren olaylar **Claude** rozetiyle önizlemeye eklenir. Duyuru ayıklaması için API anahtarı gerekmez. Metni Claude’a yapıştırırsan Claude ile paylaşmış olursun. Takvime eklemeden önce tarihleri resmi duyurudan kontrol et.
+İstersen **Claude’da aç** ile hazırlanan istemi panoya kopyalayıp kendi Claude hesabına yapıştır. Tarayıcı panoya yazamazsa istemi elle kopyalayabilirsin. Claude’un JSON yanıtını **Claude’un yanıtını yapıştır** alanından içe aktar. Geçerli tarih ve duyuruda karşılığı bulunan alıntı içeren olaylar **Claude** rozetiyle önizlemeye eklenir. Duyuru ayıklaması için API anahtarı gerekmez. Metni Claude’a yapıştırırsan Claude ile paylaşmış olursun. Takvime eklemeden önce tarihleri resmi duyurudan kontrol et.
 
 ### Duyuruları karşılaştır
 
-**Duyurudan ekle** sekmesinde iki kaynak metnini yan yana yapıştır. Kaynak adreslerini girersen alan adına göre bir güven ipucu görürsün. **Karşılaştır**, çelişen tarihleri, aynı tarihleri ve tek kaynakta geçen olayları alıntılarıyla gösterir. Bu işlem çevrimdışı çalışır. **Örnekle doldur** ile kurgusal bir burs duyurusunu deneyebilirsin.
+**Duyurudan ekle** sekmesinde iki kaynak metnini yan yana yapıştır. Kaynak adreslerini girersen alan adına göre bir güven ipucu görürsün. **Karşılaştır**, çelişen tarihleri, aynı tarihleri ve tek kaynakta geçen olayları alıntılarıyla gösterir. Bu işlem çevrimdışı çalışır. **Örnekle doldur** ile kurgusal bir burs duyurusunu deneyebilirsin. Benzer başlık araması sınıra ulaşırsa kalan olayları karşılaştırmak için uzun duyuruları böl.
 
-İstersen **Claude’da aç** ile karşılaştırma istemini kopyala ve dönen JSON’u **Claude’un yanıtını yapıştır** alanında kontrol et. Alıntısı kaynak metninde birebir geçmeyen veya geçersiz tarih içeren maddeler atlanır. Sonuçları **Markdown olarak kopyala** ile alabilir, tarihleri kurumun son resmi duyurusundan kontrol edebilirsin.
+İstersen **Claude’da aç** ile karşılaştırma istemini kopyala ve dönen JSON’u **Claude’un yanıtını yapıştır** alanında kontrol et. Alıntısı kaynak metninde bulunamayan veya geçersiz tarih içeren maddeler atlanır. Sonuçları **Markdown olarak kopyala** ile alabilir, tarihleri kurumun son resmi duyurusundan kontrol edebilirsin.
 
-Tarayıcı mantığının testlerini Node.js 22 ile `npm test` komutundan çalıştırabilirsin.
+Tarayıcı mantığının testlerini Node.js 22 ile `npm test` komutundan çalıştırabilirsin. Python testleri, sitedeki SQL örneklerini okumak ve dışa aktarım biçimini doğrulamak için Node.js kullanır.
+
+## SQL ile sorgula
+
+Sitede **SQL ile sorgula** sekmesini aç. **Takvimi Datasette Lite’ta aç** ile
+takvimin SQLite kopyasını tarayıcıda inceleyebilirsin. Bunun için sunucu
+kiralamak veya hesap açmak gerekmez. Hazır bağlantılar yaklaşan başvuruları,
+30 gün içinde biten KYK ve ÖSYM kayıtlarını, kurum ve kategoriye göre sayıları,
+doğrulanmamış kayıtları ve lisansa uygun kayıtları sorgular. Her örneğin SQL’ini
+kopyalayıp düzenleyebilirsin. [Datasette Lite belgeleri](https://github.com/simonw/datasette-lite#loading-sqlite-databases)
+
+Datasette Lite ilk açılışta büyük bir Python ortamı indirir. Mobil veri
+kullanıyorsan bunu göz önünde bulundur. Datasette Lite internet bağlantısı
+gerektirir. Site bir kez çevrimiçi açılıp önbellek hazırlandıktan sonra
+**Takvimi indir** bağlantılarıyla SQLite ve Excel için BOM’lu UTF-8 CSV
+dosyalarını çevrimdışı da alabilirsin.
+
+`kayitlar` tablosu takvim alanlarını, `kayit_ogrenim` ve `kayit_belge`
+tabloları öğrenim düzeylerini ve belgeleri içerir. CSV’de bu iki liste JSON
+dizisi olarak yer alır. `yaklasan` görünümü bitiş tarihi SQLite’ın UTC gününe
+göre bugün veya ileride olan kayıtları gösterir. Bitiş tarihi bilinmeyenleri
+`kayitlar` tablosunda bulabilirsin. Yayın verisindeki tarihleri ve başvuru
+koşullarını kurumun son resmî duyurusundan kontrol et.
+
+### Kişisel duyuru arşivi
+
+1. **Duyurudan ekle** sekmesinden **Arşiv için dışa aktar** bölümüne git. JSON
+   veya CSV olarak kişisel listendeki kayıtları ve önizlemede seçili olayları indir.
+2. Dosyayı arşive aktar ve SQL ile sorgula. Arşiv yerel dosya olarak tutulur.
+   Aynı kimliği bir daha içe aktarırsan mevcut kayıt korunur. `eklenme` alanı ilk
+   içe aktarmanın UTC zamanını tutar. Tarih aralığı içeren bir son başvuru
+   olayında arşiv tarihi bitiş günüdür. Diğer olaylarda başlangıç günü kullanılır.
+
+```sh
+python3 -m burs_takvimi arsiv ice-aktar duyuru-arsivi.json --db arsiv.db
+python3 -m burs_takvimi arsiv ice-aktar duyuru-arsivi.csv --db arsiv.db
+python3 -m burs_takvimi arsiv sorgu --db arsiv.db "SELECT kurum, count(*) AS adet FROM duyurular GROUP BY kurum"
+python3 -m burs_takvimi arsiv sorgu --db arsiv.db --json "SELECT baslik, tarih, saat FROM duyurular ORDER BY tarih"
+```
+
+`arsiv sorgu` tek bir salt okunur `SELECT` veya `WITH … SELECT` ifadesi
+çalıştırır. Varsayılan çıktı tablodur. `--json` her satırı bir JSON nesnesi
+olarak verir. Datasette’i isteğe bağlı olarak kurduysan `datasette arsiv.db`
+ile arşivi yerel tarayıcı arayüzünde de açabilirsin.
 
 ## Kurulum
 

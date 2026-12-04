@@ -1,8 +1,10 @@
-"""GitHub Pages için veri kopyasını ve iCalendar akışını üret."""
+"""GitHub Pages için takvim dosyalarını üret."""
 
+import json
 from datetime import timedelta
 
 from .data import VARSAYILAN_VERI, iso_tarih, takvimi_yukle
+from .sqlite import takvim_sql_dosyalari
 
 DOCS = VARSAYILAN_VERI.parents[2] / "docs"
 
@@ -65,5 +67,8 @@ def siteyi_derle():
     veri = takvimi_yukle(VARSAYILAN_VERI)
     ics = takvim_ics(veri)
     DOCS.mkdir(exist_ok=True)
-    (DOCS / "takvim.json").write_bytes(VARSAYILAN_VERI.read_bytes())
+    takvim_sql_dosyalari(veri, DOCS)
+    (DOCS / "takvim.json").write_text(
+        json.dumps(veri, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     (DOCS / "takvim.ics").write_bytes(ics)

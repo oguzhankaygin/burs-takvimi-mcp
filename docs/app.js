@@ -1,6 +1,8 @@
 import { SINIR, TURLER, KURUMLAR, duyuruAyikla, duyuruIstemi, claudeYaniti, duyuruIcs, olayGecerli, olayKimligi, tarihGecerli } from "./lib/duyuru.js";
 import { filtrele, yaklasan, kontrolListesi, istanbulBugun, kayitIcs, claudePrompt, ONCELIKLER } from "./lib/takvim.js";
 import { BOS_HAFTA, haftalikListe, haftaSatiri, haftalikMarkdown } from "./lib/haftalik.js";
+import { arsivCsv, arsivKayitlari } from "./lib/arsiv.js";
+import { datasetteLiteBaglantisi, SQL_ORNEKLERI } from "./lib/sql-ornekleri.js";
 
 async function panoyaKopyala(metin, claudeAc = false) {
   let kopyalama;
@@ -32,7 +34,7 @@ function baslat() {
   const kategori = bul("kategori");
   const arama = bul("arama");
   const kontrol = bul("kontrol");
-  const sekmeler = [bul("yaklasan"), bul("tumu"), kontrol, bul("duyuru")];
+  const sekmeler = [bul("yaklasan"), bul("tumu"), kontrol, bul("duyuru"), bul("sql")];
   const liste = bul("kayitlar");
   const sor = bul("claude");
   let secili = sekmeler[0];
@@ -69,8 +71,8 @@ function baslat() {
     return eleman;
   }
 
-  function indir(metin, dosya) {
-    const url = URL.createObjectURL(new Blob([metin], { type: "text/calendar;charset=utf-8" }));
+  function indir(metin, dosya, tur = "text/calendar") {
+    const url = URL.createObjectURL(new Blob([metin], { type: `${tur};charset=utf-8` }));
     const baglanti = document.createElement("a");
     baglanti.href = url;
     baglanti.download = dosya;
@@ -78,6 +80,36 @@ function baslat() {
     baglanti.click();
     baglanti.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  const dbAdresi = new URL("./takvim.db", location.href).href;
+  bul("sql-datasette").href = datasetteLiteBaglantisi(dbAdresi);
+  for (const { baslik, sql } of SQL_ORNEKLERI) {
+    const satir = ekle(bul("sql-ornekler"), "li", "");
+    ekle(satir, "h3", baslik);
+    ekle(ekle(satir, "pre", ""), "code", sql);
+    const islemler = ekle(satir, "div", "", "islemler");
+    const baglanti = ekle(islemler, "a", "Datasette Lite’ta aç");
+    baglanti.href = datasetteLiteBaglantisi(dbAdresi, sql);
+    baglanti.target = "_blank";
+    baglanti.rel = "noopener noreferrer";
+    baglanti.setAttribute("aria-label", `Datasette Lite’ta aç: ${baslik}`);
+    const kopyala = ekle(islemler, "button", "SQL’i kopyala");
+    kopyala.type = "button";
+    kopyala.setAttribute("aria-label", `SQL’i kopyala: ${baslik}`);
+    const durum = ekle(satir, "div", "");
+    durum.setAttribute("role", "status");
+    const etiket = ekle(satir, "label", "SQL’i elle kopyala");
+    const alan = ekle(etiket, "textarea", "");
+    alan.rows = 4;
+    alan.readOnly = true;
+    etiket.hidden = true;
+    kopyala.addEventListener("click", async () => {
+      const kopyalandi = await panoyaKopyala(sql);
+      etiket.hidden = kopyalandi;
+      durum.textContent = kopyalandi ? "SQL kopyalandı." : "Panoya otomatik kopyalanamadı.";
+      if (!kopyalandi) elleKopyala(alan, sql);
+    });
   }
 
   function kart(k) {
@@ -146,6 +178,7 @@ function baslat() {
       haftalikGoster();
       return;
     }
+    if (secili.id === "sql") return;
     const bugun = istanbulBugun();
     eslesen = filtrele(veri?.entries ?? [], { ogrenim: ogrenim.value, kategori: kategori.value, arama: arama.value });
     let gorunen = eslesen;
@@ -184,9 +217,11 @@ function baslat() {
       sekme.tabIndex = sekme === secili ? 0 : -1;
     }
     const duyuruAcik = secili.id === "duyuru";
-    for (const id of ["panel", "takvim-filtreleri", "takvim-claude"]) bul(id).hidden = duyuruAcik;
+    const sqlAcik = secili.id === "sql";
+    for (const id of ["panel", "takvim-filtreleri", "takvim-claude"]) bul(id).hidden = duyuruAcik || sqlAcik;
     bul("duyuru-panel").hidden = !duyuruAcik;
-    if (!duyuruAcik) bul("panel").setAttribute("aria-labelledby", secili.id);
+    bul("sql-panel").hidden = !sqlAcik;
+    if (!duyuruAcik && !sqlAcik) bul("panel").setAttribute("aria-labelledby", secili.id);
     if (duyuruAcik && !karsilastirmaYukleniyor) {
       karsilastirmaYukleniyor = import("./lib/karsilastirma-arayuzu.js").then(({ karsilastirmaArayuzu }) => {
         karsilastirmaBolumu.querySelector("[role=status]")?.remove();
@@ -391,7 +426,7 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
     }
   });
 
-  function secilenler() {
+  function secilenler(bosOlabilir = false) {
     const olaylar = new Map();
     islemDurum.textContent = "";
     for (const satir of satirlar) {
@@ -409,7 +444,7 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
       }
       olaylar.set(olayKimligi(kayit), kayit);
     }
-    if (!olaylar.size) islemDurum.textContent = "En az bir olay seç.";
+    if (!olaylar.size && !bosOlabilir) islemDurum.textContent = "En az bir olay seç.";
     return [...olaylar.values()];
   }
 
@@ -514,6 +549,25 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
     islemDurum.textContent = `${eklenen} yeni olay eklendi. Güncel olayları Yaklaşan sekmesinde görebilirsin.`;
   });
 
+  for (const [uzanti, tur] of [["json", "application/json"], ["csv", "text/csv"]]) {
+    bul(`arsiv-${uzanti}`).addEventListener("click", () => {
+      const seciliOlaylar = secilenler(true);
+      const arsivDurum = bul("arsiv-durum");
+      if (islemDurum.textContent) {
+        arsivDurum.textContent = islemDurum.textContent;
+        return;
+      }
+      const kayitlar = arsivKayitlari([...listeyiGetir().values(), ...seciliOlaylar]);
+      if (!kayitlar.length) {
+        arsivDurum.textContent = "Dışa aktarmak için bir olay seç veya kişisel listene ekle.";
+        return;
+      }
+      const cikti = uzanti === "json" ? JSON.stringify(kayitlar, null, 2) : arsivCsv(kayitlar);
+      indir(cikti, `duyuru-arsivi.${uzanti}`, tur);
+      arsivDurum.textContent = `${kayitlar.length} duyuru için dosya hazırlandı.`;
+    });
+  }
+
   function depoyuSil() {
     try {
       localStorage.removeItem(anahtar);
@@ -547,6 +601,7 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
     bul("duyuru-yanit").value = "";
     karsilastirmayiSil();
     metin.dispatchEvent(new Event("input"));
+    bul("arsiv-durum").textContent = "";
     if (silindi) depoDurum.textContent = "Duyuru verileri silindi.";
   });
 
