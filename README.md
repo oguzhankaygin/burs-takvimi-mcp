@@ -34,6 +34,15 @@ GitHub Pages yayın kaynağı olarak deponun yayın dalındaki `/docs` klasörü
 
 İstersen **Claude’da aç** ile hazırlanan istemi panoya kopyalayıp kendi Claude hesabına yapıştır. Tarayıcı panoya yazamazsa istemi elle kopyalayabilirsin. Claude’un JSON yanıtını **Claude’un yanıtını yapıştır** alanından içe aktar. Geçerli tarih ve duyuruda karşılığı bulunan alıntı içeren olaylar **Claude** rozetiyle önizlemeye eklenir. Duyuru ayıklaması için API anahtarı gerekmez. Metni Claude’a yapıştırırsan Claude ile paylaşmış olursun. Takvime eklemeden önce tarihleri resmi duyurudan kontrol et.
 
+### Kimlik son haneme göre ödeme ve başvuru günü
+
+1. **Duyurudan ekle** sekmesindeki duyuru alanına resmî metni yapıştır. **Kimlik son haneme göre** bölümünde tarihleri, kaynak alıntılarını, kapsanmayan haneleri ve çakışmaları gör.
+2. **Son hane (0–9)** alanına tek rakam yaz. Tam T.C. kimlik numaran hiçbir zaman istenmez ve hiçbir alana girilmemelidir. Son hane cihazında kalır. Yalnızca **Kişisel listemi bu tarayıcıda sakla** onayıyla sonraki ziyaretlerde hatırlanır. **Verilerimi sil** seçimi de temizler.
+3. Vurgulanan günü **Kişisel listeye ekle** ile kaydet veya **Günümü .ics olarak indir** ile takvimine aktar. Metinde yıl yoksa en yakın yıl bağlamı kullanılır. Yıl bağlamı bulunamazsa gün ve ayın bugünden itibaren ilk tekrarına göre yıl tahmin edilir. Yıl tahmini veya birden fazla gün gösterildiğinde resmî duyuruyu kontrol et.
+4. Kural sonuç vermediğinde veya karşılaştırmak istediğinde bu bölümdeki **Claude’da aç** seçeneğini kullan. İstem yalnızca duyuru metnini içerir ve seçtiğin son haneyi eklemez. İstemi Claude’a kendin yapıştırır ve JSON yanıtını geri alırsın. Geçersiz satırlar atlanır, farklı sonuçlar tabloda gösterilir.
+
+Tarihleri ve kademeleri resmî duyurudan kontrol et. Son hane kuralı her yıl değişebilir. Yerel ayrıştırıcı yaygın metin ve tablo biçimlerini destekler.
+
 ### Duyuruları karşılaştır
 
 **Duyurudan ekle** sekmesinde iki kaynak metnini yan yana yapıştır. Kaynak adreslerini girersen alan adına göre bir güven ipucu görürsün. **Karşılaştır**, çelişen tarihleri, aynı tarihleri ve tek kaynakta geçen olayları alıntılarıyla gösterir. Bu işlem çevrimdışı çalışır. **Örnekle doldur** ile kurgusal bir burs duyurusunu deneyebilirsin. Benzer başlık araması sınıra ulaşırsa kalan olayları karşılaştırmak için uzun duyuruları böl.

@@ -1,3 +1,4 @@
+import { haneGecerli } from "./lib/kimlik-hanesi.js";
 import { SINIR, TURLER, KURUMLAR, duyuruAyikla, duyuruIstemi, claudeYaniti, duyuruIcs, olayGecerli, olayKimligi, tarihGecerli } from "./lib/duyuru.js";
 import { filtrele, yaklasan, kontrolListesi, istanbulBugun, kayitIcs, claudePrompt, ONCELIKLER } from "./lib/takvim.js";
 import { BOS_HAFTA, haftalikListe, haftaSatiri, haftalikMarkdown } from "./lib/haftalik.js";
@@ -220,6 +221,7 @@ function baslat() {
     const sqlAcik = secili.id === "sql";
     for (const id of ["panel", "takvim-filtreleri", "takvim-claude"]) bul(id).hidden = duyuruAcik || sqlAcik;
     bul("duyuru-panel").hidden = !duyuruAcik;
+    if (duyuruAcik) kimligiYukle();
     bul("sql-panel").hidden = !sqlAcik;
     if (!duyuruAcik && !sqlAcik) bul("panel").setAttribute("aria-labelledby", secili.id);
     if (duyuruAcik && !karsilastirmaYukleniyor) {
@@ -260,7 +262,7 @@ function baslat() {
     if (!kopyalandi) elleKopyala(bul("prompt"), metin);
   });
 
-  const { listeyiOku, depoYaz, haftalikGoster } = duyuruArayuzu(bul, ekle, indir, yeniListe => {
+  const { listeyiOku, depoYaz, haftalikGoster, kimligiYukle } = duyuruArayuzu(bul, ekle, indir, yeniListe => {
     kisisel = yeniListe;
     goster();
   }, () => kisisel, () => karsilastirmayiSil?.());
@@ -298,13 +300,16 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
   const islemDurum = bul("duyuru-islem-durum");
   const govde = bul("duyuru-olaylar");
   const haftaSayisi = bul("haftalik-sure");
+  const hane = bul("kimlik-hane");
   let satirlar = [];
   let istemSayaci = 0;
 
   function listeyiOku() {
     try {
-      const kayitlar = JSON.parse(localStorage.getItem(anahtar));
+      const depo = JSON.parse(localStorage.getItem(anahtar));
+      const kayitlar = Array.isArray(depo) ? depo : depo?.kayitlar;
       onay.checked = Array.isArray(kayitlar);
+      if (onay.checked && haneGecerli(depo?.hane)) hane.value = depo.hane;
       return new Map((onay.checked ? kayitlar : [])
         .filter(olay => olayGecerli(olay) && typeof olay.alinti === "string" && typeof olay.not === "string")
         .map(olay => [olayKimligi(olay), olay]));
@@ -316,7 +321,9 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
   function depoYaz(liste) {
     if (!onay.checked) return true;
     try {
-      localStorage.setItem(anahtar, JSON.stringify([...liste.values()]));
+      localStorage.setItem(anahtar, JSON.stringify({
+        kayitlar: [...liste.values()], hane: haneGecerli(hane.value) ? hane.value : null,
+      }));
       return true;
     } catch {
       return false;
@@ -537,17 +544,21 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
   bul("duyuru-kaydet").addEventListener("click", () => {
     const olaylar = secilenler();
     if (!olaylar.length) return;
+    listeyeEkle(olaylar, islemDurum);
+  });
+
+  function listeyeEkle(olaylar, geriBildirim) {
     const mevcut = listeyiGetir();
     const liste = new Map(mevcut);
     for (const olay of olaylar) liste.set(olayKimligi(olay), olay);
     if (!depoYaz(liste)) {
-      islemDurum.textContent = "Tarayıcı depolamasına kaydedilemedi. Saklama onayını kaldırıp bu oturumda ekleyebilirsin.";
+      geriBildirim.textContent = "Tarayıcı depolamasına kaydedilemedi. Saklama onayını kaldırıp bu oturumda ekleyebilirsin.";
       return;
     }
     listeyiGuncelle(liste);
     const eklenen = liste.size - mevcut.size;
-    islemDurum.textContent = `${eklenen} yeni olay eklendi. Güncel olayları Yaklaşan sekmesinde görebilirsin.`;
-  });
+    geriBildirim.textContent = `${eklenen} yeni olay eklendi. Güncel olayları Yaklaşan sekmesinde görebilirsin.`;
+  }
 
   for (const [uzanti, tur] of [["json", "application/json"], ["csv", "text/csv"]]) {
     bul(`arsiv-${uzanti}`).addEventListener("click", () => {
@@ -565,6 +576,21 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
       const cikti = uzanti === "json" ? JSON.stringify(kayitlar, null, 2) : arsivCsv(kayitlar);
       indir(cikti, `duyuru-arsivi.${uzanti}`, tur);
       arsivDurum.textContent = `${kayitlar.length} duyuru için dosya hazırlandı.`;
+    });
+  }
+
+  let kimlikYukleniyor;
+  function kimligiYukle() {
+    if (kimlikYukleniyor) return;
+    kimlikYukleniyor = import("./lib/kimlik-arayuzu.js").then(({ kimlikArayuzu }) => {
+      kimlikArayuzu(bul, ekle, metin, hane, indir, listeyeEkle, () => {
+        if (!depoYaz(listeyiGetir())) depoDurum.textContent = "Son hane tarayıcıya kaydedilemedi.";
+      }, panoyaKopyala, elleKopyala);
+      bul("kimlik-kontroller").hidden = false;
+      bul("kimlik-yukleme").hidden = true;
+    }).catch(() => {
+      kimlikYukleniyor = null;
+      bul("kimlik-yukleme").textContent = "Son hane bölümü yüklenemedi. Sekmeyi yeniden açmayı dene.";
     });
   }
 
@@ -599,13 +625,17 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
     metin.value = "";
     bul("duyuru-tarih").value = "";
     bul("duyuru-yanit").value = "";
+    hane.value = "";
+    bul("kimlik-yanit").value = "";
+    bul("kimlik-hata").textContent = "";
+    hane.removeAttribute("aria-invalid");
     karsilastirmayiSil();
     metin.dispatchEvent(new Event("input"));
     bul("arsiv-durum").textContent = "";
     if (silindi) depoDurum.textContent = "Duyuru verileri silindi.";
   });
 
-  return { listeyiOku, depoYaz, haftalikGoster };
+  return { listeyiOku, depoYaz, haftalikGoster, kimligiYukle };
 }
 
 baslat();

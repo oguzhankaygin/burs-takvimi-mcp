@@ -70,7 +70,7 @@ function bilesen(metin) {
   return { gun: Number(gun), ay: AYLAR.indexOf(ay) + 1, yil: yil === undefined ? null : Number(yil) };
 }
 
-function enYakin(parca, referans) {
+export function enYakin(parca, referans) {
   const ilkYil = Number(referans.slice(0, 4));
   for (let yil = ilkYil; yil <= Math.min(9999, ilkYil + 8); yil++) {
     const tarih = iso(yil, parca.ay, parca.gun);
@@ -298,8 +298,9 @@ export function duyuruIcs(olaylar, bugun = istanbulBugun()) {
   const satirlar = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Burs Takvimi//TR", "CALSCALE:GREGORIAN"];
   for (const olay of olaylar) {
     const { baslangic, bitis, saat } = olay;
-    const baslik = icsMetin((KURUMLAR.includes(olay.kurum) ? `[${olay.kurum}] ` : "⚠ ") + olay.baslik);
-    const aciklama = icsMetin([olay.alinti, olay.not, "Tarihleri resmi kaynaktan kontrol edin."].filter(Boolean).join("\n"));
+    const onEk = KURUMLAR.includes(olay.kurum) ? "[" + olay.kurum + "] " : (olay.kimlikTakvimi ? "" : "⚠ ");
+    const baslik = icsMetin(onEk + olay.baslik);
+    const aciklama = icsMetin([olay.alinti, olay.not, !olay.kimlikTakvimi && "Tarihleri resmi kaynaktan kontrol edin."].filter(Boolean).join("\n"));
     satirlar.push("BEGIN:VEVENT", `UID:${olayKimligi(olay)}@burs-takvimi`,
       `DTSTAMP:${tarih(bugun)}T000000Z`);
     if (saat) {

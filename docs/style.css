@@ -127,3 +127,20 @@ input, select, textarea { font-size: max(1rem, 16px); }
 #sql-ornekler h3 { margin: 0; font-size: 1rem; }
 #sql-ornekler pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #sql-ornekler [role="status"]:not(:empty) { margin-top: .5rem; }
+
+#kimlik { overflow-wrap: anywhere; }
+#kimlik-hane { width: 5rem; }
+#kimlik-hata:empty, #kimlik-kopya-durum:empty, #kimlik-yanit-durum:empty, #kimlik-liste-durum:empty { margin: 0; }
+#kimlik-claude, #kimlik details { margin-top: .75rem; }
+.kimlik-tablo { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.kimlik-tablo caption { text-align: left; font-weight: 650; padding-bottom: .5rem; }
+.kimlik-tablo th, .kimlik-tablo td {
+  border: 1px solid var(--cizgi);
+  padding: .5rem;
+  text-align: left;
+  vertical-align: top;
+  background: var(--yuzey);
+}
+.kimlik-tablo th:first-child { width: 3.5rem; }
+.kimlik-tablo th:nth-child(2) { width: 33%; }
+.kimlik-tablo .kimlik-secili > * { background: var(--onay); color: var(--onay-metin); }

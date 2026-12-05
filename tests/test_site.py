@@ -58,6 +58,7 @@ class SiteTest(unittest.TestCase):
     def test_yayin_boyutu(self):
         # takvim.ics yalnızca abonelik/indirme için; sayfa açılışında ve önbellekte yüklenmez.
         acilis = [d for d in DOCS.iterdir() if d.is_file() and d.suffix not in (".ics", ".db", ".csv")]
-        self.assertLess(sum(dosya.stat().st_size for dosya in acilis), 66_000)
+        # Son hane tablosunun HTML ve stilleri açılış dosyalarında, arayüz modülü duyuru sekmesinde yüklenir.
+        self.assertLess(sum(dosya.stat().st_size for dosya in acilis), 69_000)
         # İndirilebilir SQL dosyaları siteyle birlikte önbelleğe alınır.
         self.assertLess(sum((DOCS / ad).stat().st_size for ad in ("takvim.db", "takvim.csv")), 80_000)

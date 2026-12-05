@@ -111,6 +111,40 @@
         <p id="duyuru-islem-durum" role="status"></p>
       </div>
       <div id="duyuru-listeler" hidden></div>
+      <section id="kimlik" class="duyuru-blok" aria-labelledby="kimlik-baslik">
+        <h2 id="kimlik-baslik">Kimlik son haneme göre</h2>
+        <p id="kimlik-yukleme" role="status">Son hane bölümü yükleniyor…</p>
+        <div id="kimlik-kontroller" hidden>
+          <p id="kimlik-gizlilik">Yukarıya duyuruyu yapıştır. Tam T.C. kimlik numaranı hiçbir alana girme. Son hanen cihazında kalır ve Claude istemine eklenmez.</p>
+          <label for="kimlik-hane">Son hane (0–9)</label>
+          <input id="kimlik-hane" type="text" inputmode="numeric" pattern="[0-9]" autocomplete="off"
+            aria-describedby="kimlik-gizlilik kimlik-hata">
+          <p id="kimlik-hata" role="status"></p>
+          <button type="button" id="kimlik-claude">Claude’da aç</button>
+          <label id="kimlik-elle-kopya" hidden>Claude’a yapıştırmak için istemi kopyala
+            <textarea id="kimlik-istem" rows="5" readonly></textarea>
+          </label>
+          <p id="kimlik-kopya-durum" role="status"></p>
+          <details>
+            <summary>Claude’un yanıtını yapıştır</summary>
+            <label for="kimlik-yanit">Son hane eşlemelerinin JSON yanıtı</label>
+            <textarea id="kimlik-yanit" rows="5" maxlength="100000"></textarea>
+            <button type="button" id="kimlik-aktar">Yanıtı karşılaştır</button>
+          </details>
+          <p id="kimlik-yanit-durum" role="status"></p>
+          <p id="kimlik-durum" role="status"></p>
+          <table id="kimlik-tablo" class="kimlik-tablo" hidden>
+            <caption>Son haneye göre duyurudaki günler</caption>
+            <thead><tr><th scope="col">Hane</th><th scope="col">Tarih ve saat</th><th scope="col">Kaynak cümle</th></tr></thead>
+            <tbody id="kimlik-satirlar"></tbody>
+          </table>
+          <div class="islemler" id="kimlik-islemler" hidden>
+            <button type="button" id="kimlik-ekle">Kişisel listeye ekle</button>
+            <button type="button" id="kimlik-indir">Günümü .ics olarak indir</button>
+          </div>
+          <p id="kimlik-liste-durum" role="status"></p>
+        </div>
+      </section>
       <section id="karsilastir" class="duyuru-blok" aria-labelledby="karsilastir-baslik">
         <h2 id="karsilastir-baslik">Duyuruları karşılaştır</h2>
       </section>
@@ -144,7 +178,7 @@
       </section>
       <div class="duyuru-blok">
         <label class="onay-kutusu"><input type="checkbox" id="duyuru-onay"> Kişisel listemi bu tarayıcıda sakla</label>
-        <p>Onay verirsen kişisel listen bu tarayıcıda saklanır. Onay olmadan eklenen kayıtlar sayfa kapanana kadar görünür.</p>
+        <p>Onay verirsen kişisel listen ve seçtiğin son hane bu tarayıcıda saklanır. Onay olmadan eklenen kayıtlar sayfa kapanana kadar görünür.</p>
         <button type="button" id="duyuru-sil">Verilerimi sil</button>
         <p id="duyuru-depo-durum" role="status"></p>
       </div>
