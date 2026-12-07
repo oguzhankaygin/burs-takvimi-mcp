@@ -224,3 +224,11 @@ export function haneOlayi(satir, metin) {
     not: satir.yil_tahmini ? YIL_TAHMINI_UYARISI : "", kimlikTakvimi: true,
   };
 }
+
+export function kykOdemeGunu(satir, metin) {
+  if (!satir?.tarih) return null;
+  const olay = haneOlayi(satir, metin);
+  if (olay.kurum !== "GSB/KYK" || ["son_basvuru", "basvuru_baslangic"].includes(olay.tur)) return null;
+  const kucuk = metin.toLocaleLowerCase("tr");
+  return olay.tur === "odeme" || /hesaplar[ıa]\p{L}{0,12} yat[ıa]/u.test(kucuk) ? satir.tarih : null;
+}

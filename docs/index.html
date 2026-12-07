@@ -52,6 +52,7 @@
       <button type="button" role="tab" id="tumu" aria-selected="false" aria-controls="panel" tabindex="-1">Tümü</button>
       <button type="button" role="tab" id="kontrol" aria-selected="false" aria-controls="panel" tabindex="-1">Kontrol listem</button>
       <button type="button" role="tab" id="duyuru" aria-selected="false" aria-controls="duyuru-panel" tabindex="-1">Duyurudan ekle</button>
+      <button type="button" role="tab" id="butce" aria-selected="false" aria-controls="butce-panel" tabindex="-1">Bütçe</button>
       <button type="button" role="tab" id="sql" aria-selected="false" aria-controls="sql-panel" tabindex="-1">SQL ile sorgula</button>
     </div>
     <section id="panel" role="tabpanel" aria-labelledby="yaklasan" tabindex="0">
@@ -140,6 +141,7 @@
           </table>
           <div class="islemler" id="kimlik-islemler" hidden>
             <button type="button" id="kimlik-ekle">Kişisel listeye ekle</button>
+            <button type="button" id="kimlik-butce" hidden>Bu günü gelir olarak ekle</button>
             <button type="button" id="kimlik-indir">Günümü .ics olarak indir</button>
           </div>
           <p id="kimlik-liste-durum" role="status"></p>
@@ -178,10 +180,13 @@
       </section>
       <div class="duyuru-blok">
         <label class="onay-kutusu"><input type="checkbox" id="duyuru-onay"> Kişisel listemi bu tarayıcıda sakla</label>
-        <p>Onay verirsen kişisel listen ve seçtiğin son hane bu tarayıcıda saklanır. Onay olmadan eklenen kayıtlar sayfa kapanana kadar görünür.</p>
+        <p>Onay verirsen kişisel listen, seçtiğin son hane ve bütçen bu tarayıcıda saklanır. Onay olmadan eklenen kayıtlar sayfa kapanana kadar görünür.</p>
         <button type="button" id="duyuru-sil">Verilerimi sil</button>
         <p id="duyuru-depo-durum" role="status"></p>
       </div>
+    </section>
+    <section id="butce-panel" role="tabpanel" aria-labelledby="butce" tabindex="0" hidden>
+      <p id="butce-yukleme" role="status">Yükleniyor…</p>
     </section>
     <section id="sql-panel" role="tabpanel" aria-labelledby="sql" tabindex="0" hidden>
       <p>Takvim kayıtlarını tarayıcıda SQL ile filtrele, say ve karşılaştır. Başlamak için hazır sorgulardan birini aç.</p>
@@ -192,6 +197,7 @@
       </div>
       <p class="meta">Datasette Lite ilk açılışta tarayıcına yaklaşık 14 MB’lık bir Python ortamı indirir ve 15-20 saniyede açılır. Mobil veri kullanıyorsan bunu göz önünde bulundur. Datasette Lite internet bağlantısı gerektirir.</p>
       <h2>Örnek sorgular</h2>
+      <p id="sql-durum" role="status">Yükleniyor…</p>
       <ul id="sql-ornekler" class="kayitlar"></ul>
     </section>
     <noscript>Takvimi görüntülemek için JavaScript’i etkinleştir. <a href="./takvim.ics">Takvim dosyasını indir</a>.</noscript>

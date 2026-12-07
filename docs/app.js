@@ -3,7 +3,6 @@ import { SINIR, TURLER, KURUMLAR, duyuruAyikla, duyuruIstemi, claudeYaniti, duyu
 import { filtrele, yaklasan, kontrolListesi, istanbulBugun, kayitIcs, claudePrompt, ONCELIKLER } from "./lib/takvim.js";
 import { BOS_HAFTA, haftalikListe, haftaSatiri, haftalikMarkdown } from "./lib/haftalik.js";
 import { arsivCsv, arsivKayitlari } from "./lib/arsiv.js";
-import { datasetteLiteBaglantisi, SQL_ORNEKLERI } from "./lib/sql-ornekleri.js";
 
 async function panoyaKopyala(metin, claudeAc = false) {
   let kopyalama;
@@ -35,7 +34,7 @@ function baslat() {
   const kategori = bul("kategori");
   const arama = bul("arama");
   const kontrol = bul("kontrol");
-  const sekmeler = [bul("yaklasan"), bul("tumu"), kontrol, bul("duyuru"), bul("sql")];
+  const sekmeler = [bul("yaklasan"), bul("tumu"), kontrol, bul("duyuru"), bul("butce"), bul("sql")];
   const liste = bul("kayitlar");
   const sor = bul("claude");
   let secili = sekmeler[0];
@@ -81,36 +80,6 @@ function baslat() {
     baglanti.click();
     baglanti.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  const dbAdresi = new URL("./takvim.db", location.href).href;
-  bul("sql-datasette").href = datasetteLiteBaglantisi(dbAdresi);
-  for (const { baslik, sql } of SQL_ORNEKLERI) {
-    const satir = ekle(bul("sql-ornekler"), "li", "");
-    ekle(satir, "h3", baslik);
-    ekle(ekle(satir, "pre", ""), "code", sql);
-    const islemler = ekle(satir, "div", "", "islemler");
-    const baglanti = ekle(islemler, "a", "Datasette Lite’ta aç");
-    baglanti.href = datasetteLiteBaglantisi(dbAdresi, sql);
-    baglanti.target = "_blank";
-    baglanti.rel = "noopener noreferrer";
-    baglanti.setAttribute("aria-label", `Datasette Lite’ta aç: ${baslik}`);
-    const kopyala = ekle(islemler, "button", "SQL’i kopyala");
-    kopyala.type = "button";
-    kopyala.setAttribute("aria-label", `SQL’i kopyala: ${baslik}`);
-    const durum = ekle(satir, "div", "");
-    durum.setAttribute("role", "status");
-    const etiket = ekle(satir, "label", "SQL’i elle kopyala");
-    const alan = ekle(etiket, "textarea", "");
-    alan.rows = 4;
-    alan.readOnly = true;
-    etiket.hidden = true;
-    kopyala.addEventListener("click", async () => {
-      const kopyalandi = await panoyaKopyala(sql);
-      etiket.hidden = kopyalandi;
-      durum.textContent = kopyalandi ? "SQL kopyalandı." : "Panoya otomatik kopyalanamadı.";
-      if (!kopyalandi) elleKopyala(alan, sql);
-    });
   }
 
   function kart(k) {
@@ -180,6 +149,10 @@ function baslat() {
       return;
     }
     if (secili.id === "sql") return;
+    if (secili.id === "butce") {
+      butce?.goster();
+      return;
+    }
     const bugun = istanbulBugun();
     eslesen = filtrele(veri?.entries ?? [], { ogrenim: ogrenim.value, kategori: kategori.value, arama: arama.value });
     let gorunen = eslesen;
@@ -207,6 +180,15 @@ function baslat() {
     sor.disabled = !eslesen.length;
   }
 
+  let sqlYukleniyor;
+  function sqlYukle() {
+    sqlYukleniyor ??= import("./ui/sql-arayuzu.js")
+      .then(({ sqlArayuzu }) => sqlArayuzu(bul, ekle, panoyaKopyala, elleKopyala))
+      .catch(() => {
+        sqlYukleniyor = null;
+        bul("sql-durum").textContent = "SQL örnekleri yüklenemedi.";
+      });
+  }
   let karsilastirmaYukleniyor;
   let karsilastirmayiSil;
   const karsilastirmaBolumu = bul("karsilastir");
@@ -217,14 +199,15 @@ function baslat() {
       sekme.setAttribute("aria-selected", String(sekme === secili));
       sekme.tabIndex = sekme === secili ? 0 : -1;
     }
-    const duyuruAcik = secili.id === "duyuru";
-    const sqlAcik = secili.id === "sql";
-    for (const id of ["panel", "takvim-filtreleri", "takvim-claude"]) bul(id).hidden = duyuruAcik || sqlAcik;
-    bul("duyuru-panel").hidden = !duyuruAcik;
-    if (duyuruAcik) kimligiYukle();
-    bul("sql-panel").hidden = !sqlAcik;
-    if (!duyuruAcik && !sqlAcik) bul("panel").setAttribute("aria-labelledby", secili.id);
-    if (duyuruAcik && !karsilastirmaYukleniyor) {
+    const { id } = secili;
+    const takvimAcik = ["yaklasan", "tumu", "kontrol"].includes(id);
+    for (const ad of ["panel", "takvim-filtreleri", "takvim-claude"]) bul(ad).hidden = !takvimAcik;
+    for (const ad of ["butce", "duyuru", "sql"]) bul(ad + "-panel").hidden = id !== ad;
+    if (takvimAcik) bul("panel").setAttribute("aria-labelledby", id);
+    if (id === "butce") butceyiYukle();
+    if (id === "duyuru") kimligiYukle();
+    if (id === "sql") sqlYukle();
+    if (id === "duyuru" && !karsilastirmaYukleniyor) {
       karsilastirmaYukleniyor = import("./lib/karsilastirma-arayuzu.js").then(({ karsilastirmaArayuzu }) => {
         karsilastirmaBolumu.querySelector("[role=status]")?.remove();
         karsilastirmayiSil = karsilastirmaArayuzu(karsilastirmaBolumu, ekle, panoyaKopyala, elleKopyala);
@@ -262,11 +245,34 @@ function baslat() {
     if (!kopyalandi) elleKopyala(bul("prompt"), metin);
   });
 
-  const { listeyiOku, depoYaz, haftalikGoster, kimligiYukle } = duyuruArayuzu(bul, ekle, indir, yeniListe => {
+  let butce;
+  let butceYukleniyor;
+  function butceyiYukle() {
+    butceYukleniyor ??= import("./ui/butce-arayuzu.js")
+      .then(async ({ butceyiKur }) => {
+        butce = await butceyiKur(bul, ekle, indir, () => butceDeposu, () => depoYaz(kisisel), panoyaKopyala, elleKopyala);
+        butce.goster();
+        return butce;
+      }).catch(() => {
+        butceYukleniyor = null;
+        bul("butce-yukleme").textContent = "Bütçe yüklenemedi. Sekmeyi yeniden açmayı dene.";
+      });
+    return butceYukleniyor;
+  }
+  const { listeyiOku, depoYaz, haftalikGoster, kimligiYukle, butceyiOku } = duyuruArayuzu(bul, ekle, indir, yeniListe => {
     kisisel = yeniListe;
     goster();
-  }, () => kisisel, () => karsilastirmayiSil?.());
+  }, () => kisisel, () => karsilastirmayiSil?.(),
+  () => butce?.veri() ?? butceDeposu, () => {
+    butceDeposu = undefined;
+    butce?.temizle();
+  }, async tarih => {
+    sekmeyeGit(bul("butce"));
+    const arayuz = await butceyiYukle();
+    if (secili.id === "butce") arayuz?.gelirHazirla(tarih);
+  });
   let kisisel = listeyiOku();
+  let butceDeposu = butceyiOku();
   let takvimHatasi = false;
   goster();
 
@@ -284,14 +290,10 @@ function baslat() {
       goster();
     });
 
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {
-      // Çevrimdışı erişim desteklenmese de takvim ağ üzerinden kullanılabilir.
-    });
-  }
+  navigator.serviceWorker?.register("./sw.js").catch(() => {});
 }
 
-function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilastirmayiSil) {
+function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilastirmayiSil, butceyiGetir, butceyiSil, gelireAktar) {
   const anahtar = "burs-takvimi-kisisel";
   const metin = bul("duyuru-metin");
   const onay = bul("duyuru-onay");
@@ -303,12 +305,14 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
   const hane = bul("kimlik-hane");
   let satirlar = [];
   let istemSayaci = 0;
+  let butceDeposu;
 
   function listeyiOku() {
     try {
       const depo = JSON.parse(localStorage.getItem(anahtar));
       const kayitlar = Array.isArray(depo) ? depo : depo?.kayitlar;
       onay.checked = Array.isArray(kayitlar);
+      butceDeposu = onay.checked ? depo?.butce : undefined;
       if (onay.checked && haneGecerli(depo?.hane)) hane.value = depo.hane;
       return new Map((onay.checked ? kayitlar : [])
         .filter(olay => olayGecerli(olay) && typeof olay.alinti === "string" && typeof olay.not === "string")
@@ -322,7 +326,7 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
     if (!onay.checked) return true;
     try {
       localStorage.setItem(anahtar, JSON.stringify({
-        kayitlar: [...liste.values()], hane: haneGecerli(hane.value) ? hane.value : null,
+        kayitlar: [...liste.values()], butce: butceyiGetir(), hane: haneGecerli(hane.value) ? hane.value : null,
       }));
       return true;
     } catch {
@@ -585,7 +589,7 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
     kimlikYukleniyor = import("./lib/kimlik-arayuzu.js").then(({ kimlikArayuzu }) => {
       kimlikArayuzu(bul, ekle, metin, hane, indir, listeyeEkle, () => {
         if (!depoYaz(listeyiGetir())) depoDurum.textContent = "Son hane tarayıcıya kaydedilemedi.";
-      }, panoyaKopyala, elleKopyala);
+      }, panoyaKopyala, elleKopyala, gelireAktar);
       bul("kimlik-kontroller").hidden = false;
       bul("kimlik-yukleme").hidden = true;
     }).catch(() => {
@@ -632,10 +636,11 @@ function duyuruArayuzu(bul, ekle, indir, listeyiGuncelle, listeyiGetir, karsilas
     karsilastirmayiSil();
     metin.dispatchEvent(new Event("input"));
     bul("arsiv-durum").textContent = "";
-    if (silindi) depoDurum.textContent = "Duyuru verileri silindi.";
+    if (silindi) depoDurum.textContent = "Kişisel veriler silindi.";
+    butceyiSil();
   });
 
-  return { listeyiOku, depoYaz, haftalikGoster, kimligiYukle };
+  return { listeyiOku, depoYaz, haftalikGoster, kimligiYukle, butceyiOku: () => butceDeposu };
 }
 
 baslat();

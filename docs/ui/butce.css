@@ -1,0 +1,22 @@
+#butce-panel { overflow-wrap: anywhere; }
+#butce-panel :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+#butce-panel textarea { resize: vertical; }
+#butce-panel button:enabled:hover { border-color: var(--vurgu); }
+#butce-panel button:disabled { opacity: .65; }
+#butce-panel [role="status"]:empty { margin: 0; }
+#butce-panel details { margin-top: 1rem; }
+#butce-panel details[open] > summary { margin-bottom: .75rem; }
+.butce-ozet, .butce-aciklar {
+  border: 1px solid var(--cizgi);
+  border-radius: .65rem;
+  padding: .75rem;
+}
+.butce-ozet { background: var(--yuzey); }
+.butce-aciklar { padding-inline-start: 2rem; background: var(--uyari); color: var(--uyari-metin); }
+.butce-tablo { margin-top: .75rem; font-variant-numeric: tabular-nums; }
+.butce-hucre-etiketi { display: none; }
+@media (max-width: 38rem) {
+  .butce-tablo, .butce-tablo tbody, .butce-tablo tr { display: block; }
+  .butce-tablo tr > td { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .butce-hucre-etiketi { display: block; font-weight: 650; }
+}

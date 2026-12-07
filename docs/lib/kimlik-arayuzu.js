@@ -1,7 +1,7 @@
 import { SINIR, duyuruIcs } from "./duyuru.js";
-import { farkliHaneler, haneGecerli, haneOlayi, kimlikHanesiAyikla, kimlikHanesiIstemi, kimlikHanesiYaniti, YIL_TAHMINI_UYARISI } from "./kimlik-hanesi.js";
+import { farkliHaneler, haneGecerli, haneOlayi, kykOdemeGunu, kimlikHanesiAyikla, kimlikHanesiIstemi, kimlikHanesiYaniti, YIL_TAHMINI_UYARISI } from "./kimlik-hanesi.js";
 
-export function kimlikArayuzu(bul, ekle, metin, girdi, indir, listeyeEkle, haneyiSakla, panoyaKopyala, elleKopyala) {
+export function kimlikArayuzu(bul, ekle, metin, girdi, indir, listeyeEkle, haneyiSakla, panoyaKopyala, elleKopyala, gelireAktar) {
   const govde = bul("kimlik-satirlar");
   const durum = bul("kimlik-durum");
   const hata = bul("kimlik-hata");
@@ -13,6 +13,7 @@ export function kimlikArayuzu(bul, ekle, metin, girdi, indir, listeyeEkle, haney
   let kural = kimlikHanesiAyikla(metin.value);
   let claude = null;
   let benimGunum = null;
+  let odemeGunu = null;
   let sayac = 0;
 
   function tarihYaz(satir) {
@@ -66,6 +67,8 @@ export function kimlikArayuzu(bul, ekle, metin, girdi, indir, listeyeEkle, haney
     }
 
     bul("kimlik-islemler").hidden = !benimGunum;
+    odemeGunu = kykOdemeGunu(benimGunum, metin.value);
+    bul("kimlik-butce").hidden = !odemeGunu;
     const mesajlar = [];
     if (metin.value.trim()) {
       if (kural.neden) mesajlar.push(claude ? "Yerel kural sonucu. " + kural.neden : kural.neden);
@@ -134,6 +137,9 @@ export function kimlikArayuzu(bul, ekle, metin, girdi, indir, listeyeEkle, haney
 
   bul("kimlik-ekle").addEventListener("click", () => {
     if (benimGunum) listeyeEkle([haneOlayi(benimGunum, metin.value)], listeDurum);
+  });
+  bul("kimlik-butce").addEventListener("click", () => {
+    if (odemeGunu) gelireAktar(odemeGunu);
   });
   bul("kimlik-indir").addEventListener("click", () => {
     if (!benimGunum) return;

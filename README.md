@@ -51,6 +51,14 @@ Tarihleri ve kademeleri resmî duyurudan kontrol et. Son hane kuralı her yıl d
 
 Tarayıcı mantığının testlerini Node.js 22 ile `npm test` komutundan çalıştırabilirsin. Python testleri, sitedeki SQL örneklerini okumak ve dışa aktarım biçimini doğrulamak için Node.js kullanır.
 
+## Aylık bütçe
+
+1. **Bütçe** sekmesinde bugünkü bakiyeni ve 1–3 aylık hesap süresini gir. Gelir ve giderlerini aylık veya tek seferlik ekle. Aylık kalem 29, 30 ya da 31’e ayarlanmışsa kısa aylarda ayın son günü kullanılır. **Kimlik son haneme göre** bölümünde KYK ödeme günü bulunduğunda **Bu günü gelir olarak ekle** ile günü bütçe formuna aktar ve tutarı kendin gir.
+2. **Gelir aralarındaki dönemler** tablosunda bir sonraki gelire kalan günleri, sabit giderlerden sonra kalan bakiyeyi ve günlük harcanabilir tutarı gör. Bakiye yetmiyorsa ilgili giderin yanında açığı görürsün. Hesap Türkiye saatine göre bugünden başlayıp seçilen ay sayısının sonuna denk gelen günü de kapsar. Aynı gün gelirler önce işlenir. Bugünkü bakiye bir işlemi zaten içeriyorsa o işlemi tekrar saymamak için kaydını buna göre düzenle. Sonuçlar, girdiğin işlemlere dayalı bir tahmindir.
+3. **Zam / değişiklik uygula** ile bir kaleme yürürlük tarihi, yüzde değişim veya yeni TL tutarı gir. **Haberden zam veya destek önerisi al** bölümündeki **Claude’da aç** seçeneği haberle birlikte kalem adlarını içeren bir istemi kopyalar. İstemi kendin yapıştırır ve JSON yanıtını geri alırsın. Geçerli önerileri önizle ve her birini ayrı ayrı uygula. Yeni destek önerisi kaydetmeden önce gözden geçirebileceğin bir gelir formu açar.
+4. Seçili dönemin giderlerini iki gün önceden hatırlatmalı **.ics**, dönem tablosunu ve günlük nakit akışını **CSV** ve özeti **Markdown** olarak alabilirsin.
+5. **Kişisel listemi bu tarayıcıda sakla** aynı cihazda bütçeni hatırlar. **Verilerimi sil** bütçeyi, kişisel duyuru listesini ve son haneyi temizler. Haber ve JSON yanıtı sayfa kapanınca temizlenir. Claude istemine bakiye ve kayıtlı tutarlar eklenmez. Resmî tutarları ve ödeme tarihlerini duyurudan kontrol et.
+
 ## SQL ile sorgula
 
 Sitede **SQL ile sorgula** sekmesini aç. **Takvimi Datasette Lite’ta aç** ile

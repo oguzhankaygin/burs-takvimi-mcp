@@ -188,21 +188,25 @@ export function duyuruIstemi(metin, referans = istanbulBugun()) {
   ].join("\n");
 }
 
-export function* jsonNesneleri(metin) {
+export function* jsonNesneleri(metin, diziAlani) {
   // Her "{" konumundan dengeli bir aday dene (en fazla 200): eşi olmayan bir parantez
   // sonraki geçerli JSON'u yutmasın. Dizgilerdeki süslü parantezler veri sayılır.
   const son = metin.lastIndexOf("}");
   if (son < 0) return;
   // Sağdan sola, dizgileri ve dengeli iç blokları tek adımda geçecek konumları hesapla.
   const kapanislar = new Int32Array(son + 2).fill(-1);
+  const tirnaklar = diziAlani ? new Int32Array(son + 1).fill(-1) : null;
   let sonrakiTirnak = -1;
   for (let i = son; i >= 0; i--) {
     const karakter = metin.charCodeAt(i);
-    if (karakter === 125) kapanislar[i] = i;
-    else if (karakter === 123) {
+    if (karakter === 125 || (diziAlani && karakter === 93)) kapanislar[i] = i;
+    else if (karakter === 123 || (diziAlani && karakter === 91)) {
       const kapanis = kapanislar[i + 1];
-      if (kapanis >= 0) kapanislar[i] = kapanislar[kapanis + 1];
+      if (kapanis >= 0 && (karakter === 123 ? metin[kapanis] === "}" : metin[kapanis] === "]")) {
+        kapanislar[i] = kapanislar[kapanis + 1];
+      }
     } else if (karakter === 34) {
+      if (tirnaklar) tirnaklar[i] = sonrakiTirnak;
       if (sonrakiTirnak >= 0) kapanislar[i] = kapanislar[sonrakiTirnak + 1];
       let kacis = i;
       while (kacis > 0 && metin.charCodeAt(kacis - 1) === 92) kacis--;
@@ -216,13 +220,40 @@ export function* jsonNesneleri(metin) {
     denenen++;
     const kapanis = kapanislar[bas + 1];
     ilkAlan.lastIndex = bas + 1;
-    if (kapanis < 0 || !ilkAlan.test(metin)) continue;
+    if (kapanis < 0 || metin[kapanis] !== "}" || !ilkAlan.test(metin)) continue;
+    if (diziAlani && metin[ilkAlan.lastIndex - 1] !== "}" &&
+      !ustDuzeyDiziVar(metin, bas, kapanis, diziAlani, kapanislar, tirnaklar)) continue;
     try {
       yield JSON.parse(metin.slice(bas, kapanis + 1));
     } catch {
       // Çevre metindeki JSON olmayan blokları geç.
     }
   }
+}
+
+function ustDuzeyDiziVar(metin, bas, son, ad, kapanislar, tirnaklar) {
+  // Aynı uzun iç nesneleri her aday için yeniden JSON.parse ile okumadan alanı bul.
+  const diziBaslangici = /[ \t\r\n]*:[ \t\r\n]*\[/y;
+  for (let i = bas + 1; i < son; i++) {
+    const karakter = metin[i];
+    if (karakter === "{" || karakter === "[") {
+      i = kapanislar[i + 1];
+      if (i < 0) return false;
+    } else if (karakter === '"') {
+      const kapanis = tirnaklar[i];
+      if (kapanis < 0) return false;
+      diziBaslangici.lastIndex = kapanis + 1;
+      if (kapanis - i <= ad.length * 6 + 1 && diziBaslangici.test(metin)) {
+        try {
+          if (JSON.parse(metin.slice(i, kapanis + 1)) === ad) return true;
+        } catch {
+          return false;
+        }
+      }
+      i = kapanis;
+    }
+  }
+  return false;
 }
 
 export function alintiNormalizeEt(metin) {

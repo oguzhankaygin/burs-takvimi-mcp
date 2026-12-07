@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Aylık bütçe</title></head><body>
+<h2>Aylık bütçe</h2>
+<div class="filtreler duyuru-blok">
+  <label>Bugünkü bakiye (TL)
+    <input id="butce-bakiye" type="text" inputmode="decimal" maxlength="24" placeholder="0,00">
+  </label>
+  <label>Hesap süresi <select id="butce-sure">
+    <option value="1">1 ay</option><option value="2">2 ay</option><option value="3">3 ay</option>
+  </select></label>
+</div>
+<p id="butce-ozet" class="butce-ozet" role="status"></p>
+<p class="meta">Bugünkü işlemler bakiyene zaten yansıdıysa onları yeniden ekleme. Hesap, aynı gün için önce gelirleri işler.</p>
+
+<form id="butce-kalem" class="duyuru-blok">
+  <fieldset>
+    <legend id="butce-kalem-baslik">Kalem ekle</legend>
+    <div class="filtreler">
+      <label>Kalem adı <input id="butce-ad" required maxlength="120"></label>
+      <label>Tutar (TL) <input id="butce-tutar" required inputmode="decimal" maxlength="24" placeholder="0,00"></label>
+      <label>Gelir veya gider <select id="butce-yon">
+        <option value="gelir">Gelir</option><option value="gider">Gider</option>
+      </select></label>
+      <label id="butce-tur-etiket" hidden>Gider türü <select id="butce-tur"></select></label>
+      <label>Tekrar <select id="butce-tekrar">
+        <option value="aylik">Aylık</option><option value="tek">Tek sefer</option>
+      </select></label>
+      <label id="butce-gun-etiket">Ayın günü
+        <input id="butce-gun" type="number" min="1" max="31" step="1" required>
+      </label>
+      <label id="butce-tarih-etiket" hidden>Tarih <input id="butce-tarih" type="date" disabled required></label>
+    </div>
+    <div class="islemler">
+      <button type="submit" id="butce-kaydet">Kalem ekle</button>
+      <button type="button" id="butce-iptal" hidden>Vazgeç</button>
+    </div>
+  </fieldset>
+</form>
+<p id="butce-islem" role="status"></p>
+<ul id="butce-kalemler" class="kayitlar" aria-label="Bütçe kalemleri"></ul>
+
+<form id="butce-degisiklik" class="duyuru-blok" hidden>
+  <fieldset>
+    <legend id="butce-degisiklik-baslik">Tutar değişikliği</legend>
+    <div class="filtreler">
+      <label>Değişiklik türü <select id="butce-degisiklik-tur">
+        <option value="yeni_tutar">Yeni tutar (TL)</option><option value="yuzde">Yüzde değişim</option>
+      </select></label>
+      <label>Değer <input id="butce-deger" required inputmode="decimal" maxlength="24"></label>
+      <label>Başlangıç tarihi <input id="butce-baslangic" type="date" required></label>
+    </div>
+    <div class="islemler">
+      <button type="submit">Değişikliği kaydet</button>
+      <button type="button" id="butce-degisiklik-iptal">Vazgeç</button>
+    </div>
+  </fieldset>
+</form>
+
+<section class="duyuru-blok" aria-labelledby="butce-donem-baslik">
+  <h2 id="butce-donem-baslik">Gelir aralarındaki dönemler</h2>
+  <table id="butce-tablo" class="duyuru-tablo butce-tablo" role="table" aria-labelledby="butce-donem-baslik">
+    <thead role="rowgroup"><tr role="row">
+      <th scope="col" role="columnheader">Dönem</th><th scope="col" role="columnheader">Sonraki gelir</th>
+      <th scope="col" role="columnheader">Sabit giderlerden sonra</th><th scope="col" role="columnheader">Günlük harcanabilir</th>
+    </tr></thead>
+    <tbody id="butce-donemler" role="rowgroup"></tbody>
+  </table>
+  <ul id="butce-aciklar" class="butce-aciklar" aria-label="Ödeme açıkları" hidden></ul>
+  <details>
+    <summary>Günlük nakit akışı</summary>
+    <table class="duyuru-tablo butce-tablo" role="table" aria-label="Günlük nakit akışı">
+      <thead role="rowgroup"><tr role="row">
+        <th scope="col" role="columnheader">Tarih</th><th scope="col" role="columnheader">Gelir</th>
+        <th scope="col" role="columnheader">Gider</th><th scope="col" role="columnheader">Bakiye</th>
+      </tr></thead>
+      <tbody id="butce-gunler" role="rowgroup"></tbody>
+    </table>
+  </details>
+  <div class="islemler">
+    <button id="butce-ics" type="button">Gider günlerini .ics indir</button>
+    <button id="butce-donem-csv" type="button">Dönem tablosunu CSV indir</button>
+    <button id="butce-csv" type="button">Nakit akışını CSV indir</button>
+    <button id="butce-md" type="button">Özeti Markdown kopyala</button>
+  </div>
+  <label hidden>Özeti elle kopyala <textarea id="butce-md-kopya" rows="5" readonly></textarea></label>
+  <p id="butce-cikti-durum" role="status"></p>
+</section>
+
+<details id="butce-haber-bolumu" class="duyuru-blok">
+  <summary>Haberden zam veya destek önerisi al</summary>
+  <p>Claude isteminde haber metni ve kalem adları yer alır. Tutarların ve bakiyen cihazında kalır. İstemi Claude’a kendin yapıştırırsın.</p>
+  <label>Haber veya duyuru <textarea id="butce-haber" rows="5" maxlength="100000"></textarea></label>
+  <button type="button" id="butce-claude">Claude’da aç</button>
+  <label hidden>Claude’a yapıştırmak için istemi kopyala <textarea id="butce-istem" rows="5" readonly></textarea></label>
+  <p id="butce-kopya-durum" role="status"></p>
+  <label>Claude’un JSON yanıtı <textarea id="butce-yanit" rows="5" maxlength="100000"></textarea></label>
+  <button type="button" id="butce-onizle">Önerileri önizle</button>
+  <p id="butce-yanit-durum" role="status"></p>
+  <ul id="butce-oneriler" class="kayitlar" aria-label="Değişiklik önerileri"></ul>
+</details>
+
+<div class="duyuru-blok">
+  <label class="onay-kutusu"><input type="checkbox" id="butce-onay"> Kişisel listemi bu tarayıcıda sakla</label>
+  <p>Bu ortak ayar bütçeni, duyuru listeni ve seçtiğin son haneyi kapsar. Onay olmadan bütçe sayfa kapanana kadar kalır.</p>
+  <button type="button" id="butce-sil">Verilerimi sil</button>
+  <p id="butce-depo-durum" role="status"></p>
+  <p class="meta">Resmî tutarları ve ödeme tarihlerini duyurudan kontrol et.</p>
+</div>
+</body></html>
