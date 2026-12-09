@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-12-09",
   "entries": [
     {
       "id": "kyk-burs-kredi",
@@ -14,9 +14,9 @@
       "bitis": "2026-10-16",
       "tekrar": "yillik",
       "kaynak_url": "https://www.turkiye.gov.tr/kyk-ogrenim-katki-kredisi-ve-burs-sorgulama",
-      "kontrol_tarihi": "2026-11-29",
+      "kontrol_tarihi": "2026-12-09",
       "dogrulandi": false,
-      "notlar": "2026-2027 başvuruları kapandı; sonuçların 6 Kasım 2026'da açıklandığı bildiriliyor. GSB ve KYGM duyurularında 2026-11-29 itibarıyla bu başvuruya ait resmi tarih bulunamadı. Kendi burs/kredi sonucunu e-Devlet'teki 'Öğrenim / Katkı Kredisi ve Burs Sorgulama' hizmetinden kontrol et.",
+      "notlar": "2026-2027 başvuruları kapandı; sonuçların 6 Kasım 2026'da açıklandığı bildiriliyor. GSB ve KYGM duyurularında 2026-11-29 itibarıyla bu başvuruya ait resmi tarih bulunamadı. Kendi burs/kredi sonucunu e-Devlet'teki 'Öğrenim / Katkı Kredisi ve Burs Sorgulama' hizmetinden kontrol et. 2026 tutarları Ocak 2026'da %33 artışla belirlendi (haberlere göre lisans aylık 4.000 TL); 2027 zam oranı 2026-12-09 itibarıyla açıklanmadı. Resmi duyuru için gsb.gov.tr ve kygm.gsb.gov.tr'yi izle.",
       "belgeler": []
     },
     {
@@ -396,6 +396,26 @@
         "Proje önerisi",
         "Danışman onayı",
         "Öğrenci belgesi"
+      ]
+    },
+    {
+      "id": "ibb-genc-universiteli",
+      "baslik": "İBB Genç Üniversiteli eğitim desteği başvurusu (2026-2027)",
+      "kurum": "İstanbul Büyükşehir Belediyesi",
+      "kategori": "diger",
+      "ogrenim": [
+        "onlisans",
+        "lisans"
+      ],
+      "baslangic": "2026-09-29",
+      "bitis": "2026-10-23",
+      "tekrar": "yillik",
+      "kaynak_url": "https://gencuniversiteli.ibb.istanbul/",
+      "kontrol_tarihi": "2026-12-09",
+      "dogrulandi": false,
+      "notlar": "Haberlere göre başvurular 29 Eylül–23 Ekim 2026 arasında alındı; bir haber süre uzatımından söz ediyor, resmi kaynaktan doğrulanamadı. 2026-12-09 itibarıyla sonuç tarihi açıklanmadı (geçen yıl sonuçlar 2 Ocak 2026'da ilan edildi). Sonucu gencuniversiteli.ibb.istanbul adresinden sorgula; bilgi için ALO 153. Yalnızca İstanbul'daki üniversite öğrencileri içindir.",
+      "belgeler": [
+        "e-Devlet veya İBB hesabıyla giriş"
       ]
     }
   ]

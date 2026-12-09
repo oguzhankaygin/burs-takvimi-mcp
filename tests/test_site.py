@@ -1,3 +1,4 @@
+import json
 import unittest
 from datetime import timedelta
 
@@ -8,7 +9,10 @@ from burs_takvimi.site import DOCS, takvim_ics
 class SiteTest(unittest.TestCase):
     def test_yayin_dosyalari_guncel(self):
         mesaj = "python3 -m burs_takvimi build-site komutunu çalıştırın."
-        self.assertEqual((DOCS / "takvim.json").read_bytes(), VARSAYILAN_VERI.read_bytes(), mesaj)
+        yayin = (DOCS / "takvim.json").read_text(encoding="utf-8")
+        self.assertEqual(json.loads(yayin), json.loads(VARSAYILAN_VERI.read_text(encoding="utf-8")), mesaj)
+        # Yayın kopyası boşluksuz yazılır: düşük bant genişliğinde açılış daha hafif.
+        self.assertNotIn("\n  ", yayin)
         self.assertEqual((DOCS / "takvim.ics").read_bytes(), takvim_ics(takvimi_yukle(VARSAYILAN_VERI)), mesaj)
 
     def test_ics_bicimi(self):

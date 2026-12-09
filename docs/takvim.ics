@@ -4,7 +4,7 @@ PRODID:-//Burs Takvimi//TR
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:kyk-burs-kredi@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261012
 DTEND;VALUE=DATE:20261017
 SUMMARY:⚠ KYK burs ve öğrenim kredisi başvurusu
@@ -12,8 +12,11 @@ DESCRIPTION:2026-2027 başvuruları kapandı\; sonuçların 6 Kasım 2026'd
  a açıklandığı bildiriliyor. GSB ve KYGM duyurularında 2026-11-29 iti
  barıyla bu başvuruya ait resmi tarih bulunamadı. Kendi burs/kredi sonuc
  unu e-Devlet'teki 'Öğrenim / Katkı Kredisi ve Burs Sorgulama' hizmetind
- en kontrol et.\nKaynak: https://www.turkiye.gov.tr/kyk-ogrenim-katki-kredi
- si-ve-burs-sorgulama\nTarihleri resmi kaynaktan kontrol edin.
+ en kontrol et. 2026 tutarları Ocak 2026'da %33 artışla belirlendi (habe
+ rlere göre lisans aylık 4.000 TL)\; 2027 zam oranı 2026-12-09 itibarıy
+ la açıklanmadı. Resmi duyuru için gsb.gov.tr ve kygm.gsb.gov.tr'yi izl
+ e.\nKaynak: https://www.turkiye.gov.tr/kyk-ogrenim-katki-kredisi-ve-burs-s
+ orgulama\nTarihleri resmi kaynaktan kontrol edin.
 URL:https://www.turkiye.gov.tr/kyk-ogrenim-katki-kredisi-ve-burs-sorgulama
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -23,7 +26,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kyk-yurt@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260825
 DTEND;VALUE=DATE:20260830
 SUMMARY:KYK yurt başvurusu
@@ -45,7 +48,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:vgm-burs@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261022
 DTEND;VALUE=DATE:20261101
 SUMMARY:VGM yükseköğrenim bursu başvurusu
@@ -63,7 +66,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:osym-yks@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270303
 SUMMARY:YKS başvurusu
@@ -81,7 +84,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:osym-dgs@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270526
 DTEND;VALUE=DATE:20270604
 SUMMARY:DGS başvurusu
@@ -100,7 +103,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aof-sinav@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261207
 SUMMARY:AÖF güz dönemi ara sınavı
@@ -120,7 +123,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aof-sinav-merkezi-donem-sonu@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:AÖF güz dönem sonu sınav merkezi tercihi son günü
@@ -139,7 +142,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aof-donem-sonu@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270118
 SUMMARY:AÖF güz dönem sonu sınavı
@@ -158,7 +161,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aof-bahar-kayit-yenileme@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270223
 SUMMARY:AÖF bahar dönemi kayıt yenileme (ekle-sil)
@@ -177,7 +180,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aof-sinav-merkezi-bahar-ara@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270222
 DTEND;VALUE=DATE:20270223
 SUMMARY:AÖF bahar ara sınavı sınav merkezi tercihi son günü
@@ -197,7 +200,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aof-bahar-ara@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270412
 SUMMARY:AÖF bahar dönemi ara sınavı
@@ -217,7 +220,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aof-sinav-merkezi-bahar-donem-sonu@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 SUMMARY:AÖF bahar dönem sonu sınav merkezi tercihi son günü
@@ -237,7 +240,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aof-bahar-donem-sonu@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270531
 SUMMARY:AÖF bahar dönem sonu sınavı
@@ -256,7 +259,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:osym-yks-sinav@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270619
 DTEND;VALUE=DATE:20270621
 SUMMARY:2027 YKS sınavı (TYT/AYT/YDT)
@@ -274,7 +277,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:osym-dgs-sinav@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270718
 DTEND;VALUE=DATE:20270719
 SUMMARY:2027 DGS sınavı
@@ -292,7 +295,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:osym-yokdil-1@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:2027 YÖKDİL/1 sınavı
@@ -310,7 +313,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:osym-yds-1@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:2027 YDS/1 sınavı
@@ -329,7 +332,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:osym-ales-1@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:2027 ALES/1 sınavı
@@ -348,7 +351,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ulusal-staj-programi@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261215
 SUMMARY:Ulusal Staj Programı öğrenci başvurusu (2027 dönemi)
@@ -367,7 +370,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tubitak-2209-a@burs-takvimi
-DTSTAMP:20261129T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261007
 DTEND;VALUE=DATE:20261112
 SUMMARY:TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri ç
@@ -389,6 +392,28 @@ ACTION:DISPLAY
 TRIGGER;RELATED=END:-P4D
 DESCRIPTION:TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeler
  i çağrısı
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ibb-genc-universiteli@burs-takvimi
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20260929
+DTEND;VALUE=DATE:20261024
+SUMMARY:⚠ İBB Genç Üniversiteli eğitim desteği başvurusu (2026-2027
+ )
+DESCRIPTION:Haberlere göre başvurular 29 Eylül–23 Ekim 2026 arasında 
+ alındı\; bir haber süre uzatımından söz ediyor\, resmi kaynaktan do
+ ğrulanamadı. 2026-12-09 itibarıyla sonuç tarihi açıklanmadı (geçen
+  yıl sonuçlar 2 Ocak 2026'da ilan edildi). Sonucu gencuniversiteli.ibb.i
+ stanbul adresinden sorgula\; bilgi için ALO 153. Yalnızca İstanbul'daki
+  üniversite öğrencileri içindir.\nKaynak: https://gencuniversiteli.ibb
+ .istanbul/\nTarihleri resmi kaynaktan kontrol edin.
+URL:https://gencuniversiteli.ibb.istanbul/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER;RELATED=END:-P4D
+DESCRIPTION:⚠ İBB Genç Üniversiteli eğitim desteği başvurusu (2026-
+ 2027)
 END:VALARM
 END:VEVENT
 END:VCALENDAR

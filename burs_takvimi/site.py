@@ -69,6 +69,6 @@ def siteyi_derle():
     DOCS.mkdir(exist_ok=True)
     takvim_sql_dosyalari(veri, DOCS)
     (DOCS / "takvim.json").write_text(
-        json.dumps(veri, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+        json.dumps(veri, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n"
     )
     (DOCS / "takvim.ics").write_bytes(ics)
