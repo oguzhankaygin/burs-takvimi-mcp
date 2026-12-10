@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "entries": [
     {
       "id": "kyk-burs-kredi",
@@ -14,9 +14,9 @@
       "bitis": "2026-10-16",
       "tekrar": "yillik",
       "kaynak_url": "https://www.turkiye.gov.tr/kyk-ogrenim-katki-kredisi-ve-burs-sorgulama",
-      "kontrol_tarihi": "2026-12-09",
+      "kontrol_tarihi": "2026-12-10",
       "dogrulandi": false,
-      "notlar": "2026-2027 başvuruları kapandı; sonuçların 6 Kasım 2026'da açıklandığı bildiriliyor. GSB ve KYGM duyurularında 2026-11-29 itibarıyla bu başvuruya ait resmi tarih bulunamadı. Kendi burs/kredi sonucunu e-Devlet'teki 'Öğrenim / Katkı Kredisi ve Burs Sorgulama' hizmetinden kontrol et. 2026 tutarları Ocak 2026'da %33 artışla belirlendi (haberlere göre lisans aylık 4.000 TL); 2027 zam oranı 2026-12-09 itibarıyla açıklanmadı. Resmi duyuru için gsb.gov.tr ve kygm.gsb.gov.tr'yi izle.",
+      "notlar": "2026-2027 başvuruları kapandı; sonuçların 6 Kasım 2026'da açıklandığı bildiriliyor. GSB ve KYGM duyurularında 2026-11-29 itibarıyla bu başvuruya ait resmi tarih bulunamadı. Kendi burs/kredi sonucunu e-Devlet'teki 'Öğrenim / Katkı Kredisi ve Burs Sorgulama' hizmetinden kontrol et. 2026 tutarları Ocak 2026'da %33 artışla belirlendi (haberlere göre lisans aylık 4.000 TL); 2027 zam oranı 2026-12-10 itibarıyla açıklanmadı; Bakan Bak TBMM bütçe görüşmelerinde artış yapılacağını söyledi ama oran vermedi. Haberlerdeki 5.000/6.000 TL rakamları senaryodur. Resmi duyuru için gsb.gov.tr ve kygm.gsb.gov.tr'yi izle.",
       "belgeler": []
     },
     {
@@ -417,6 +417,23 @@
       "belgeler": [
         "e-Devlet veya İBB hesabıyla giriş"
       ]
+    },
+    {
+      "id": "anadolu-vakfi-burs",
+      "baslik": "Anadolu Vakfı lisans bursu (2026-2027)",
+      "kurum": "Anadolu Vakfı",
+      "kategori": "diger",
+      "ogrenim": [
+        "lisans"
+      ],
+      "baslangic": "2026-09-01",
+      "bitis": "2026-09-30",
+      "tekrar": "yillik",
+      "kaynak_url": "https://www.anadoluvakfi.org.tr/",
+      "kontrol_tarihi": "2026-12-10",
+      "dogrulandi": false,
+      "notlar": "Haberlere göre başvurular 1-30 Eylül 2026 arasında alındı. Sonuç tarihi için vakfın kendi sayfalarında farklı ifadeler (Kasım'ın ilk iki haftası / Aralık'ın ilk haftası) aktarılıyor; 2026-12-10 itibarıyla sonuçların yayımlandığı doğrulanamadı. Sonucu vakfın başvuru sistemindeki 'Burs Başvuru Sonuçları' bölümünden kontrol et; ilk kez burs alanlara ödemenin Ocak 2027'de başlaması bekleniyor.",
+      "belgeler": []
     }
   ]
 }
