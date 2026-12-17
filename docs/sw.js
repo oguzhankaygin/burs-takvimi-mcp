@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "burs-takvimi-v11";
+const CACHE = "burs-takvimi-v12";
 const DOSYALAR = ["./index.html", "./style.css", "./app.js", "./lib/takvim.js", "./lib/duyuru.js", "./lib/kimlik-hanesi.js", "./lib/kimlik-arayuzu.js", "./lib/haftalik.js", "./lib/butce.js", "./ui/butce-arayuzu.js", "./ui/butce.html", "./ui/butce.css", "./ui/sql-arayuzu.js", "./lib/karsilastir.js", "./lib/karsilastirma-arayuzu.js", "./lib/sql-ornekleri.js", "./lib/arsiv.js", "./takvim.json",
   "./takvim.db", "./takvim.csv",
   "./manifest.webmanifest", "./ikon.svg", "./ikon-192.png", "./ikon-512.png"];

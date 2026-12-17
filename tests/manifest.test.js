@@ -24,7 +24,7 @@ test('Web uygulaması bildirimi ana ekrana eklenebilir ve ikonları mevcut', asy
   assert.match(sayfa, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
   assert.match(sayfa, /<link rel="apple-touch-icon" href="\.\/ikon-192\.png">/);
   const sw = await readFile(new URL('sw.js', kok), 'utf8');
-  assert.match(sw, /burs-takvimi-v11/);
+  assert.match(sw, /burs-takvimi-v12/);
   for (const dosya of ['manifest.webmanifest', 'lib/haftalik.js', 'lib/butce.js', 'ui/butce-arayuzu.js', 'ui/butce.html', 'ui/butce.css', 'ui/sql-arayuzu.js', 'lib/kimlik-hanesi.js', 'lib/kimlik-arayuzu.js', 'lib/sql-ornekleri.js', 'lib/arsiv.js', 'takvim.db', 'takvim.csv', 'lib/karsilastir.js', 'lib/karsilastirma-arayuzu.js', ...new Set(bildirim.icons.map(ikon => ikon.src))]) {
     assert.ok(sw.includes(`./${dosya}`), `${dosya} çevrimdışı önbellekte`);
     assert.ok((await readFile(new URL(dosya, kok))).length, `${dosya} mevcut`);

@@ -176,7 +176,7 @@ BURS_TAKVIMI_TODAY=2026-11-24 python3 -m burs_takvimi cli yaklasan --gun 60
 
 ## Sınırlamalar
 
-- Veri dosyası 22 kayıt içerir; 19’u resmi duyurularla karşılaştırılıp `dogrulandi: true` yapıldı (ÖSYM, AÖF, VGM, KYK yurt, Ulusal Staj Programı, TÜBİTAK 2209-A). KYK burs/kredi, Erasmus+ ve yatay geçiş kayıtları henüz doğrulanmadı; araç bu kayıtlarda "⚠ doğrulanmamış" uyarısı gösterir.
+- Veri dosyası 31 kayıt içerir; 26’sı resmi duyurularla karşılaştırılıp `dogrulandi: true` yapıldı (ÖSYM, AÖF, VGM, KYK yurt, Ulusal Staj Programı, TÜBİTAK 2209-A). ÖSYM sınavlarının başvuru dönemleri (YÖKDİL/1-2, YDS/1, ALES/1-2, MEB-AGS, KPSS A) ayrı kayıt olarak yer alır; böylece son başvuru günü takvime ve hatırlatmalara girer (ÖSYM 2027 takviminden, 2026-12-17). KYK burs/kredi, Erasmus+, yatay geçiş, İBB Genç Üniversiteli ve Anadolu Vakfı kayıtları henüz doğrulanmadı; araç bu kayıtlarda "⚠ doğrulanmamış" uyarısı gösterir.
 - Sunucu yerel dosyayı başlangıçta yükler. Veri değiştiğinde yeniden başlat. Resmi duyuruları otomatik çekme ve yıllık olaylara tarih atama bu sürümün kapsamı dışındadır.
 - Yaklaşan tarihler sorgusu bugünü ve pencerenin son gününü kapsar. Varsayılan gün hesabı Türkiye saatine (UTC+3) göre yapılır.
 - Kontrol listesi öğrenim düzeyine göre filtreler, geçmiş tarihli kayıtları eler ve öğrenci profilinden öncelik belirler. Erasmus+ ve geçiş tarihleri kurum ve programa göre değişebilir. Başvuru koşullarını ve son tarihleri resmi duyurudan kontrol et.

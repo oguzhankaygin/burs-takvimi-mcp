@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-17",
   "entries": [
     {
       "id": "kyk-burs-kredi",
@@ -66,7 +66,7 @@
       "bitis": "2027-03-02",
       "tekrar": "yillik",
       "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
-      "kontrol_tarihi": "2026-11-27",
+      "kontrol_tarihi": "2026-12-17",
       "dogrulandi": true,
       "notlar": "2027 YKS başvuruları 4 Şubat–2 Mart 2027; geç başvuru 16-18 Mart 2027. ÖSYM 2027 Yılı Sınav Takvimi'nden doğrulandı (2026-11-27).",
       "belgeler": []
@@ -83,7 +83,7 @@
       "bitis": "2027-06-03",
       "tekrar": "yillik",
       "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
-      "kontrol_tarihi": "2026-11-27",
+      "kontrol_tarihi": "2026-12-17",
       "dogrulandi": true,
       "notlar": "2027 DGS başvuruları 26 Mayıs–3 Haziran 2027; geç başvuru 15 Haziran 2027. ÖSYM 2027 Yılı Sınav Takvimi'nden doğrulandı (2026-11-27).",
       "belgeler": []
@@ -280,7 +280,7 @@
       "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
       "notlar": "TYT 19 Haziran, AYT/YDT 20 Haziran 2027; sonuçlar 21 Temmuz 2027. ÖSYM 2027 Yılı Sınav Takvimi'nden doğrulandı (2026-11-27).",
       "tekrar": "yillik",
-      "kontrol_tarihi": "2026-11-27",
+      "kontrol_tarihi": "2026-12-17",
       "dogrulandi": true,
       "belgeler": []
     },
@@ -297,7 +297,7 @@
       "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
       "notlar": "Sonuçlar 12 Ağustos 2027. ÖSYM 2027 Yılı Sınav Takvimi'nden doğrulandı (2026-11-27).",
       "tekrar": "yillik",
-      "kontrol_tarihi": "2026-11-27",
+      "kontrol_tarihi": "2026-12-17",
       "dogrulandi": true,
       "belgeler": []
     },
@@ -315,7 +315,7 @@
       "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
       "notlar": "Başvurular 12–20 Ocak 2027; geç başvuru 28 Ocak; sonuçlar 26 Mart 2027. ÖSYM 2027 Yılı Sınav Takvimi'nden doğrulandı (2026-11-27).",
       "tekrar": "yillik",
-      "kontrol_tarihi": "2026-11-27",
+      "kontrol_tarihi": "2026-12-17",
       "dogrulandi": true,
       "belgeler": []
     },
@@ -332,7 +332,7 @@
       "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
       "notlar": "Başvurular 3–11 Şubat 2027; geç başvuru 18 Şubat; sonuçlar 21 Nisan 2027. ÖSYM 2027 Yılı Sınav Takvimi'nden doğrulandı (2026-11-27).",
       "tekrar": "yillik",
-      "kontrol_tarihi": "2026-11-27",
+      "kontrol_tarihi": "2026-12-17",
       "dogrulandi": true,
       "belgeler": []
     },
@@ -351,7 +351,7 @@
       "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
       "notlar": "Başvurular 24 Şubat–4 Mart 2027; geç başvuru 17 Mart; sonuçlar 7 Mayıs 2027. ÖSYM 2027 Yılı Sınav Takvimi'nden doğrulandı (2026-11-27).",
       "tekrar": "yillik",
-      "kontrol_tarihi": "2026-11-27",
+      "kontrol_tarihi": "2026-12-17",
       "dogrulandi": true,
       "belgeler": []
     },
@@ -433,6 +433,131 @@
       "kontrol_tarihi": "2026-12-10",
       "dogrulandi": false,
       "notlar": "Haberlere göre başvurular 1-30 Eylül 2026 arasında alındı. Sonuç tarihi için vakfın kendi sayfalarında farklı ifadeler (Kasım'ın ilk iki haftası / Aralık'ın ilk haftası) aktarılıyor; 2026-12-10 itibarıyla sonuçların yayımlandığı doğrulanamadı. Sonucu vakfın başvuru sistemindeki 'Burs Başvuru Sonuçları' bölümünden kontrol et; ilk kez burs alanlara ödemenin Ocak 2027'de başlaması bekleniyor.",
+      "belgeler": []
+    },
+    {
+      "id": "osym-yokdil-1-basvuru",
+      "baslik": "2027 YÖKDİL/1 başvurusu",
+      "kurum": "ÖSYM",
+      "kategori": "osym",
+      "ogrenim": [
+        "yuksek-lisans",
+        "doktora"
+      ],
+      "baslangic": "2027-01-12",
+      "bitis": "2027-01-20",
+      "tekrar": "yillik",
+      "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
+      "kontrol_tarihi": "2026-12-17",
+      "dogrulandi": true,
+      "notlar": "Sınav 28 Şubat 2027; geç başvuru 28 Ocak 2027. Geç başvuruda ücret artırımlı.",
+      "belgeler": []
+    },
+    {
+      "id": "osym-yds-1-basvuru",
+      "baslik": "2027 YDS/1 başvurusu",
+      "kurum": "ÖSYM",
+      "kategori": "osym",
+      "ogrenim": [
+        "hepsi"
+      ],
+      "baslangic": "2027-02-03",
+      "bitis": "2027-02-11",
+      "tekrar": "yillik",
+      "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
+      "kontrol_tarihi": "2026-12-17",
+      "dogrulandi": true,
+      "notlar": "Sınav 28 Mart 2027; geç başvuru 18 Şubat 2027. Geç başvuruda ücret artırımlı.",
+      "belgeler": []
+    },
+    {
+      "id": "osym-ales-1-basvuru",
+      "baslik": "2027 ALES/1 başvurusu",
+      "kurum": "ÖSYM",
+      "kategori": "osym",
+      "ogrenim": [
+        "lisans",
+        "yuksek-lisans",
+        "doktora"
+      ],
+      "baslangic": "2027-02-24",
+      "bitis": "2027-03-04",
+      "tekrar": "yillik",
+      "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
+      "kontrol_tarihi": "2026-12-17",
+      "dogrulandi": true,
+      "notlar": "Sınav 18 Nisan 2027; geç başvuru 17 Mart 2027. Geç başvuruda ücret artırımlı.",
+      "belgeler": []
+    },
+    {
+      "id": "osym-meb-ags-basvuru",
+      "baslik": "2027 MEB Akademi Giriş Sınavı (MEB-AGS ve ÖABT) başvurusu",
+      "kurum": "ÖSYM",
+      "kategori": "osym",
+      "ogrenim": [
+        "lisans"
+      ],
+      "baslangic": "2027-03-19",
+      "bitis": "2027-03-29",
+      "tekrar": "yillik",
+      "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
+      "kontrol_tarihi": "2026-12-17",
+      "dogrulandi": true,
+      "notlar": "Öğretmen adayları için. Sınavlar 8-9 Mayıs 2027; geç başvuru 6 Nisan 2027; sonuçlar 11 Haziran 2027. Geç başvuruda ücret artırımlı.",
+      "belgeler": []
+    },
+    {
+      "id": "osym-ales-2-basvuru",
+      "baslik": "2027 ALES/2 başvurusu",
+      "kurum": "ÖSYM",
+      "kategori": "osym",
+      "ogrenim": [
+        "lisans",
+        "yuksek-lisans",
+        "doktora"
+      ],
+      "baslangic": "2027-05-25",
+      "bitis": "2027-06-02",
+      "tekrar": "yillik",
+      "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
+      "kontrol_tarihi": "2026-12-17",
+      "dogrulandi": true,
+      "notlar": "Sınav 11 Temmuz 2027; geç başvuru 9 Haziran 2027. Geç başvuruda ücret artırımlı.",
+      "belgeler": []
+    },
+    {
+      "id": "osym-yokdil-2-basvuru",
+      "baslik": "2027 YÖKDİL/2 başvurusu",
+      "kurum": "ÖSYM",
+      "kategori": "osym",
+      "ogrenim": [
+        "yuksek-lisans",
+        "doktora"
+      ],
+      "baslangic": "2027-06-08",
+      "bitis": "2027-06-16",
+      "tekrar": "yillik",
+      "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
+      "kontrol_tarihi": "2026-12-17",
+      "dogrulandi": true,
+      "notlar": "Sınav 25 Temmuz 2027; geç başvuru 23 Haziran 2027. Geç başvuruda ücret artırımlı.",
+      "belgeler": []
+    },
+    {
+      "id": "osym-kpss-a-basvuru",
+      "baslik": "2027 KPSS A Grubu başvurusu",
+      "kurum": "ÖSYM",
+      "kategori": "osym",
+      "ogrenim": [
+        "lisans"
+      ],
+      "baslangic": "2027-07-08",
+      "bitis": "2027-07-19",
+      "tekrar": "yillik",
+      "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf",
+      "kontrol_tarihi": "2026-12-17",
+      "dogrulandi": true,
+      "notlar": "Genel Yetenek-Genel Kültür 12 Eylül, Alan Bilgisi 18-19 Eylül 2027; geç başvuru 28-29 Temmuz; sonuçlar 13 Ekim 2027. 2027'de takvimde KPSS B grubu (lisans GY-GK) yok. Geç başvuruda ücret artırımlı.",
       "belgeler": []
     }
   ]
