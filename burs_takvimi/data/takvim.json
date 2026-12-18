@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "entries": [
     {
       "id": "kyk-burs-kredi",
@@ -541,6 +541,23 @@
       "kontrol_tarihi": "2026-12-17",
       "dogrulandi": true,
       "notlar": "Sınav 25 Temmuz 2027; geç başvuru 23 Haziran 2027. Geç başvuruda ücret artırımlı.",
+      "belgeler": []
+    },
+    {
+      "id": "osym-kpss-2026-2-tercih",
+      "baslik": "KPSS-2026/2 kamu kadro tercihleri",
+      "kurum": "ÖSYM",
+      "kategori": "osym",
+      "ogrenim": [
+        "hepsi"
+      ],
+      "baslangic": "2026-12-17",
+      "bitis": "2026-12-24",
+      "tekrar": null,
+      "kaynak_url": "https://dokuman.osym.gov.tr/web/2026/12/genel-bilgiler-60s0z5-16151004.pdf",
+      "kontrol_tarihi": "2026-12-18",
+      "dogrulandi": true,
+      "notlar": "Son gün 24 Aralık 23.59, süre uzatılmaz. En çok 30 tercih, ais.osym.gov.tr. Puan: lisans KPSSP3, ön lisans KPSSP93, ortaöğretim KPSSP94. Nitelik kodu ön elemesi: oguzhankaygin.github.io/kpss-tercih-suzgeci",
       "belgeler": []
     },
     {
